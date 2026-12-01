@@ -6543,31 +6543,1117 @@ dialog.geongi-first-menu-guide:not([open]){display:none!important;}
 ):not([hidden]) {display:none!important;}
 /* When tutorial is complete, the other pending alerts become visible again. */
 
-/* Menu guide + deployment notifications: a single dot at each top-level activity button. */
-#ui .nav-activity > .geongi-first-menu-dot:not([hidden]){display:block!important;}
-#ui .nav-activity > .geongi-first-menu-dot[hidden]{display:none!important;}
+/* Character grade bulk sale: compact two-column selectable rarity cards */
+#ui .shop-grade-bulk{padding:14px;border:1px solid #ecdcd7;border-radius:17px;background:linear-gradient(145deg,#fffaf6,#fff4f4);margin:8px 0 12px;box-sizing:border-box}
+#ui .shop-grade-bulk-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+#ui .shop-grade-bulk-heading strong{font-size:15px;color:#654d55}
+#ui .shop-grade-bulk-heading span{font-size:11px;color:#947b82}
+#ui .shop-grade-bulk-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#ui .shop-grade-choice{position:relative;display:flex;align-items:center;gap:7px;padding:10px 9px;border:1.5px solid #e8dce0;border-radius:12px;background:#fff;cursor:pointer;min-width:0;box-sizing:border-box;transition:background .15s,border-color .15s,box-shadow .15s}
+#ui .shop-grade-choice input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+#ui .shop-grade-choice-name{font-size:13px;font-weight:800;color:#66545d;white-space:nowrap}
+#ui .shop-grade-choice-count{margin-left:auto;font-size:11px;color:#8f7e84;white-space:nowrap}
+#ui .shop-grade-choice-check{display:grid;place-items:center;width:17px;height:17px;flex:0 0 17px;border-radius:50%;background:#e9e3e6;color:transparent;font-size:11px}
+#ui .shop-grade-choice.is-selected{background:#fff6f8;border-color:#d69cab;box-shadow:0 2px 7px #c98ca220}
+#ui .shop-grade-choice.is-selected .shop-grade-choice-check{background:#cb8ca2;color:white}
+#ui .shop-grade-choice.grade-mermaid.is-selected{border-color:#7faee5;background:#f4f9ff}
+#ui .shop-grade-choice.grade-rare.is-selected{border-color:#e29ca2;background:#fff6f6}
+#ui .shop-grade-choice.grade-super.is-selected{border-color:#b8a0e3;background:#faf6ff}
+#ui .shop-grade-choice.grade-legendary.is-selected{border-color:#dfc073;background:#fffaf0}
+#ui .shop-grade-choice.grade-transcendent.is-selected{border-color:#eda878;background:#fff7ef}
+#ui .shop-grade-bulk-note{font-size:11px;color:#947d84;margin:10px 0 0}
+@media(max-width:360px){#ui .shop-grade-choice{padding:8px 6px;gap:4px}#ui .shop-grade-choice-name{font-size:12px}}
+
+/* Fix: market bulk controls must stack vertically, never in a narrow side-by-side flex row. */
+#ui .shop-panel .shop-bulk-fixed:not([hidden]){display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:9px!important;width:100%!important;box-sizing:border-box!important;padding:6px 4px 10px!important;min-width:0!important;max-height:46vh!important;overflow-y:auto!important;overflow-x:hidden!important}
+#ui .shop-panel .shop-bulk-fixed .shop-grade-bulk{width:100%!important;max-width:none!important;min-width:0!important;flex:none!important;margin:0!important;padding:11px!important}
+#ui .shop-panel .shop-bulk-fixed .shop-grade-bulk-options{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;width:100%!important}
+#ui .shop-panel .shop-bulk-fixed .shop-grade-choice{min-width:0!important;padding:9px 7px!important;gap:4px!important}
+#ui .shop-panel .shop-bulk-fixed .shop-grade-choice-name{font-size:12px!important}
+#ui .shop-panel .shop-bulk-fixed .shop-grade-choice-count{font-size:10px!important}
+#ui .shop-panel .shop-bulk-fixed .shop-grade-choice-check{width:14px!important;height:14px!important;flex-basis:14px!important;font-size:10px!important}
+#ui .shop-panel .shop-bulk-fixed .shop-bulk-sell{display:block!important;width:100%!important;max-width:none!important;flex:0 0 auto!important;margin:0!important;box-sizing:border-box!important;min-height:40px!important}
+@media(max-width:390px){#ui .shop-panel .shop-bulk-fixed .shop-grade-bulk-options{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+/* Limit break character picker: show current weed-speed bonus without changing card geometry */
+#ui .limit-break-picker .limit-break-weed-value{display:block;font-size:10px;font-weight:700;color:#518c6a;line-height:1.2;white-space:nowrap}
+
+/* Dopamine zone: same responsive screen and visual language as the lottery. */
+.top-rewards{display:flex;flex-direction:column;gap:7px}
+.dopamine-screen .dopamine-scene{display:flex;flex-direction:column;align-items:stretch;gap:14px;max-width:620px;margin:0 auto;padding:20px 16px 30px;box-sizing:border-box}
+.dopamine-screen .lottery-heading{text-align:center}
+.dopamine-screen .lottery-heading h2{margin:0 0 6px}
+.dopamine-screen .lottery-balance{margin:12px auto 0}
+.dopamine-card{background:#fff4dc;border:2px solid #e9c58e;border-radius:18px;text-align:center;padding:20px 12px;color:#67482c;display:flex;flex-direction:column;gap:8px}
+.dopamine-card strong{font-size:clamp(25px,5vw,36px);font-weight:900}
+.dopamine-card p{margin:0;font-size:12px}
+.dopamine-panel{background:#fffaf3;border:2px solid #e9d4b5;border-radius:18px;padding:18px 14px;color:#61462f}
+.dopamine-panel h3{margin:0 0 14px;text-align:center}
+.dopamine-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.dopamine-options button{min-width:0;padding:12px 0;border:2px solid #e7d0aa;background:white;color:#67482c;border-radius:12px;font-weight:800;cursor:pointer}
+.dopamine-options button.is-selected{background:#ffe3a4;border-color:#b87c32}
+.dopamine-options button:disabled{opacity:.65;cursor:default}
+.dopamine-summary{display:flex;flex-direction:column;gap:10px;margin:20px 0 16px}
+.dopamine-summary span{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.dopamine-track{height:12px;background:#ead9be;border-radius:999px;overflow:hidden}
+.dopamine-fill{height:100%;background:#cf9345;border-radius:999px;transition:width .2s}
+.dopamine-play{display:block;width:100%;padding:15px 8px;border:0;border-radius:13px;background:#c58339;color:white;font-weight:900;font-size:16px;cursor:pointer}
+.dopamine-play:disabled{background:#b9ad9d;cursor:default}
+.dopamine-status{text-align:center;font-size:13px;line-height:1.5;margin:12px 0 0}
+
+/* Dopamine roulette: probability area is proportional to selected stake. */
+.dopamine-roulette{display:flex;flex-direction:column;align-items:center;gap:12px;padding:14px 10px;background:#fffaf3;border:2px solid #e9d4b5;border-radius:18px;color:#61462f}
+.dopamine-wheel-wrap{width:min(240px,65vw);aspect-ratio:1;position:relative;display:grid;place-items:center}
+.dopamine-wheel{width:92%;height:92%;border-radius:50%;border:7px solid #fff;box-shadow:0 3px 12px #8d694944;background:conic-gradient(#e9ad56 0deg var(--win-angle,36deg),#b9ad9d var(--win-angle,36deg) 360deg);position:relative;transition:transform 4.1s cubic-bezier(.12,.78,.12,1);box-sizing:border-box}
+.dopamine-wheel-pointer{position:absolute;top:-1px;left:50%;transform:translateX(-50%);z-index:3;width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:24px solid #68442a;filter:drop-shadow(0 2px 1px #fff)}
+.dopamine-wheel-hub{position:absolute;width:35px;height:35px;border-radius:50%;background:#fff8e8;border:5px solid #b9874b;box-shadow:0 2px 5px #6c4e3944;pointer-events:none}
+.dopamine-wheel-label{position:absolute;font-size:13px;font-weight:900;color:#503822;text-shadow:0 1px #ffffff88}
+.dopamine-win-label{top:26%;right:18%}.dopamine-lose-label{bottom:25%;left:14%}
+.dopamine-wheel-legend{display:flex;gap:20px;font-size:12px;font-weight:800}.dopamine-wheel-legend span:before{content:'';display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:#e9ad56}.dopamine-wheel-legend span+span:before{background:#b9ad9d}
+.dopamine-wheel-result{margin:0;font-size:15px;font-weight:900;text-align:center;line-height:1.5}
+.dopamine-result-close{border:0;background:#c58339;color:white;padding:10px 24px;border-radius:12px;font-weight:800;cursor:pointer}
+.dopamine-wheel-result[hidden],.dopamine-result-close[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.dopamine-wheel{transition-duration:.01ms}}
+
+/* Dopamine zone: spacious responsive layout, matching PC and mobile. */
+#ui .dopamine-screen .dopamine-scene{width:100%!important;max-width:none!important;min-width:0!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:16px!important;padding:18px clamp(12px,3vw,32px) 36px!important;overflow-y:auto!important;overflow-x:hidden!important;height:100%!important;box-sizing:border-box!important}
+#ui .dopamine-screen .dopamine-scene>.lottery-heading,#ui .dopamine-screen .dopamine-scene>.dopamine-card,#ui .dopamine-screen .dopamine-scene>.dopamine-roulette,#ui .dopamine-screen .dopamine-scene>.dopamine-panel{width:100%!important;max-width:900px!important;align-self:center!important;box-sizing:border-box!important;flex-shrink:0!important}
+#ui .dopamine-screen .dopamine-card{padding:22px 18px;border-radius:22px}
+#ui .dopamine-screen .dopamine-roulette{padding:22px 16px;gap:16px;border-radius:22px}
+#ui .dopamine-screen .dopamine-wheel-wrap{width:clamp(210px,33vw,310px)}
+#ui .dopamine-screen .dopamine-panel{padding:24px clamp(14px,3vw,30px);border-radius:22px}
+#ui .dopamine-screen .dopamine-options{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+#ui .dopamine-screen .dopamine-options button{padding:16px 4px;font-size:15px}
+#ui .dopamine-screen .dopamine-summary{gap:14px}
+#ui .dopamine-screen .dopamine-play{padding:18px}
+#ui .dopamine-confirm-overlay[hidden]{display:none!important}
+#ui .dopamine-confirm-overlay{position:fixed;inset:0;z-index:10000;background:rgba(38,28,20,.62);display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box}
+#ui .dopamine-confirm-dialog{width:min(100%,430px);padding:26px 22px;background:#fffaf3;border:2px solid #e9c58e;border-radius:22px;box-shadow:0 15px 55px #30201355;color:#61462f;text-align:center;box-sizing:border-box}
+#ui .dopamine-confirm-dialog h3{font-size:22px;margin:0 0 14px}
+#ui .dopamine-confirm-dialog p{font-size:14px;line-height:1.7;margin:10px 0}
+#ui .dopamine-confirm-dialog .dopamine-confirm-details{font-weight:800;background:#fff0d2;border-radius:12px;padding:12px}
+#ui .dopamine-confirm-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+#ui .dopamine-confirm-actions button{border:0;border-radius:12px;padding:14px 8px;font-weight:900;font-size:15px;cursor:pointer;background:#e9dfd1;color:#61462f}
+#ui .dopamine-confirm-actions button:last-child{background:#c58339;color:#fff}
+@media(max-width:600px){#ui .dopamine-screen .dopamine-scene{padding:12px 12px 26px!important;gap:12px!important}#ui .dopamine-screen .dopamine-options{gap:6px}#ui .dopamine-screen .dopamine-options button{padding:12px 1px;font-size:13px}#ui .dopamine-screen .dopamine-panel{padding:16px 12px}#ui .dopamine-screen .dopamine-wheel-wrap{width:min(65vw,260px)}}
+
+/* Dopamine zone: fit the complete interaction into the available screen, no page scroll. */
+#ui .dopamine-screen .dopamine-scene{
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  grid-template-rows:auto auto minmax(0,1fr)!important;
+  gap:clamp(5px,1vh,12px)!important;align-content:stretch!important;
+  padding:clamp(5px,1vh,12px) clamp(8px,2vw,22px)!important;
+  overflow:hidden!important;height:auto!important;min-height:0!important;
+}
+#ui .dopamine-screen .dopamine-scene>.lottery-heading{grid-column:1/-1;grid-row:1;margin:0!important}
+#ui .dopamine-screen .dopamine-scene>.dopamine-card{grid-column:1;grid-row:2}
+#ui .dopamine-screen .dopamine-scene>.dopamine-roulette{grid-column:2;grid-row:2/4;min-height:0!important;justify-content:center!important}
+#ui .dopamine-screen .dopamine-scene>.dopamine-panel{grid-column:1;grid-row:3;min-height:0!important}
+#ui .dopamine-screen .dopamine-scene>.lottery-heading,
+#ui .dopamine-screen .dopamine-scene>.dopamine-card,
+#ui .dopamine-screen .dopamine-scene>.dopamine-roulette,
+#ui .dopamine-screen .dopamine-scene>.dopamine-panel{width:100%!important;max-width:none!important;margin:0!important;min-height:0;box-sizing:border-box}
+#ui .dopamine-screen .lottery-heading h2{margin:0!important;font-size:clamp(16px,2.5vh,23px)!important}
+#ui .dopamine-screen .lottery-heading p{margin:0!important;font-size:11px!important}
+#ui .dopamine-screen .lottery-balance{margin:3px auto 0!important;padding:3px 9px!important}
+#ui .dopamine-screen .dopamine-card{padding:clamp(6px,1.2vh,13px)!important;gap:2px!important}
+#ui .dopamine-screen .dopamine-card strong{font-size:clamp(19px,3.2vh,30px)!important}
+#ui .dopamine-screen .dopamine-roulette{padding:clamp(6px,1vh,12px)!important;gap:clamp(4px,1vh,10px)!important}
+#ui .dopamine-screen .dopamine-wheel-wrap{width:min(100%,34vh,310px)!important;max-height:100%;flex:0 1 auto}
+#ui .dopamine-screen .dopamine-panel{padding:clamp(7px,1.2vh,14px)!important;display:flex;flex-direction:column;justify-content:center}
+#ui .dopamine-screen .dopamine-panel h3{margin:0 0 7px!important;font-size:clamp(13px,2vh,18px)!important}
+#ui .dopamine-screen .dopamine-options{gap:clamp(3px,.7vh,8px)!important}
+#ui .dopamine-screen .dopamine-options button{padding:clamp(5px,1vh,10px) 1px!important;font-size:clamp(11px,1.6vh,14px)!important}
+#ui .dopamine-screen .dopamine-summary{gap:clamp(3px,.7vh,8px)!important;margin:clamp(5px,1vh,10px) 0!important}
+#ui .dopamine-screen .dopamine-summary span{font-size:clamp(11px,1.6vh,13px)!important}
+#ui .dopamine-screen .dopamine-track{height:8px!important}
+#ui .dopamine-screen .dopamine-play{padding:clamp(7px,1.2vh,12px)!important;font-size:clamp(12px,1.8vh,15px)!important}
+#ui .dopamine-screen .dopamine-status{margin:4px 0 0!important;font-size:11px!important}
+@media(max-width:650px){
+ #ui .dopamine-screen .dopamine-scene{grid-template-columns:1fr!important;grid-template-rows:auto auto minmax(0,.8fr) minmax(0,1.3fr)!important;gap:clamp(3px,.65vh,7px)!important;padding:clamp(3px,.6vh,7px) 8px!important}
+ #ui .dopamine-screen .dopamine-scene>.lottery-heading{grid-column:1;grid-row:1}
+ #ui .dopamine-screen .dopamine-scene>.dopamine-card{grid-column:1;grid-row:2;padding:4px 8px!important;gap:0!important}
+ #ui .dopamine-screen .dopamine-scene>.dopamine-card strong{font-size:clamp(16px,2.7vh,23px)!important}
+ #ui .dopamine-screen .dopamine-scene>.dopamine-roulette{grid-column:1;grid-row:3;padding:4px!important;gap:2px!important}
+ #ui .dopamine-screen .dopamine-wheel-wrap{width:min(24vh,145px)!important}
+ #ui .dopamine-screen .dopamine-wheel-legend{gap:9px;font-size:10px}
+ #ui .dopamine-screen .dopamine-scene>.dopamine-panel{grid-column:1;grid-row:4;padding:5px 9px!important}
+ #ui .dopamine-screen .dopamine-panel h3{margin:0 0 3px!important}
+ #ui .dopamine-screen .dopamine-options button{padding:clamp(3px,.65vh,7px) 1px!important}
+ #ui .dopamine-screen .dopamine-summary{margin:4px 0!important;gap:3px!important}
+ #ui .dopamine-screen .dopamine-play{padding:7px!important}
+ #ui .dopamine-screen .lottery-balance{margin:1px auto 0!important}
+}
+
+/* Recent winners: compact inside the existing dopamine layout, no page scrolling. */
+#ui .dopamine-screen .dopamine-scene>.dopamine-winners{grid-column:1/-1;grid-row:4;min-width:0;max-width:100%;padding:7px 12px;border-radius:12px;background:rgba(255,255,255,.08);font-size:11px;box-sizing:border-box;overflow:hidden}
+#ui .dopamine-screen .dopamine-winners>strong{display:block;margin-bottom:3px;font-size:12px}
+#ui .dopamine-screen .dopamine-winners-list{display:flex;gap:5px 14px;overflow-x:auto;white-space:nowrap;scrollbar-width:thin}
+#ui .dopamine-screen .dopamine-winner-item{flex:0 0 auto}
+#ui .dopamine-screen .dopamine-scene{grid-template-rows:auto auto minmax(0,1fr) auto!important}
+@media(max-width:650px){#ui .dopamine-screen .dopamine-scene{grid-template-rows:auto auto minmax(0,.8fr) minmax(0,1.3fr) auto!important}#ui .dopamine-screen .dopamine-scene>.dopamine-winners{grid-column:1;grid-row:5;padding:4px 8px;font-size:10px}}
+/* Geongi Plaza: shared PC/mobile layout, existing character assets only */
+.plaza-card{width:min(920px,96vw)!important;max-height:94dvh;overflow:auto;display:flex;flex-direction:column;gap:9px;padding:20px!important}.plaza-head{display:flex;justify-content:space-between;align-items:center;padding-right:28px}.plaza-head h2{margin:0}.plaza-status{font-size:13px;color:#58715d}.plaza-map{height:clamp(220px,43dvh,450px);width:100%;position:relative;overflow:hidden;border:2px solid #c4d9be;border-radius:13px;background:#dfebd8;touch-action:none}.plaza-path-h,.plaza-path-v{position:absolute;background:#ebddc8}.plaza-path-h{left:0;right:0;top:40%;height:20%}.plaza-path-v{top:0;bottom:0;left:42%;width:16%}.plaza-fountain{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:65px;height:65px;border-radius:50%;background:#9dc9d4;border:7px solid #f8f6ed;box-shadow:inset 0 0 0 7px #badfe6;pointer-events:none}.plaza-players{position:absolute;inset:0}.plaza-player{position:absolute;transform:translate(-50%,-50%);width:46px;height:46px;transition:left .16s linear,top .16s linear;z-index:2}.plaza-player img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 2px #6b816b55)}.plaza-player.is-me img{filter:drop-shadow(0 0 5px #43945b)}.plaza-name{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#ffffffed;border-radius:8px;padding:2px 5px;font-size:11px;color:#333}.plaza-bubble{position:absolute;bottom:calc(100% + 25px);left:50%;transform:translateX(-50%);max-width:160px;min-width:35px;white-space:normal;overflow-wrap:anywhere;background:white;border-radius:10px;padding:5px 8px;font-size:11px;box-shadow:0 2px 5px #0002;color:#222}.plaza-bubble[hidden]{display:none}.plaza-player[data-emote="jump"] img{animation:plaza-jump .6s infinite alternate}.plaza-player[data-emote="wave"] img{animation:plaza-wave .7s infinite alternate}.plaza-player[data-emote="dance"] img{animation:plaza-wave .3s infinite alternate}.plaza-player[data-emote="sit"] img{transform:scaleY(.7);transform-origin:bottom}@keyframes plaza-jump{to{transform:translateY(-12px)}}@keyframes plaza-wave{to{transform:rotate(12deg)}}.plaza-actions,.plaza-compose{display:flex;gap:7px}.plaza-actions button,.plaza-compose button{border:1px solid #b8cdb9;border-radius:9px;padding:7px 12px;background:#f5f9f2;color:#344b3b;cursor:pointer}.plaza-chat{height:100px;overflow:auto;background:#f7f9f5;border-radius:9px;padding:9px;font-size:13px;color:#333}.plaza-chat>div{padding:2px 0}.plaza-compose input{flex:1;min-width:0;border:1px solid #c6d3c6;border-radius:8px;padding:8px}.plaza-hint{font-size:11px;color:#65766b;margin:0}.plaza-joystick{display:none;position:absolute;bottom:14px;left:14px;width:88px;height:88px;border-radius:50%;background:#fff8;border:2px solid #fff9;z-index:5;touch-action:none}.plaza-stick{position:absolute;left:calc(50% - 17px);top:calc(50% - 17px);width:34px;height:34px;border-radius:50%;background:#658a79bb;pointer-events:none}@media(pointer:coarse){.plaza-joystick{display:block}}@media(max-width:600px){.plaza-card{padding:12px!important;gap:6px}.plaza-map{height:clamp(200px,38dvh,330px)}.plaza-player{width:36px;height:36px}.plaza-chat{height:80px}.plaza-actions button{padding:6px 9px;font-size:12px}}
+
+/* Plaza 1.1: decorative CSS-only square, preserved avatar spots, bottom mobile controls */
+.plaza-map{background-color:#d9e8d0;background-image:linear-gradient(90deg,#ffffff25 1px,transparent 1px),linear-gradient(#ffffff25 1px,transparent 1px);background-size:30px 30px;box-shadow:inset 0 0 0 8px #b8d6aa55}
+.plaza-path-h,.plaza-path-v{background-color:#ecdfc8;background-image:repeating-linear-gradient(90deg,transparent 0 29px,#cbbda860 30px 31px)}
+.plaza-fountain{box-shadow:inset 0 0 0 7px #badfe6,0 0 0 9px #d6c5aa;z-index:1}
+.plaza-garden{position:absolute;width:17%;height:22%;border:5px solid #b9a88b;border-radius:18px;background:radial-gradient(circle at 25% 30%,#f4c7d5 0 5px,transparent 6px),radial-gradient(circle at 65% 60%,#fff1a8 0 5px,transparent 6px),radial-gradient(circle at 70% 20%,#f4c7d5 0 4px,transparent 5px),#a8cd92;pointer-events:none}
+.plaza-garden-a{top:5%;left:5%}.plaza-garden-b{top:5%;right:5%}.plaza-garden-c{bottom:5%;left:5%}.plaza-garden-d{bottom:5%;right:5%}
+.plaza-bench{position:absolute;width:55px;height:18px;border-radius:5px;border:3px solid #987858;background:repeating-linear-gradient(0deg,#d5a97b 0 5px,#9b714c 6px 7px);pointer-events:none}.plaza-bench-a{left:24%;top:15%}.plaza-bench-b{right:24%;bottom:15%}
+.plaza-player.is-away{opacity:.64;filter:saturate(.6)}.plaza-player.is-away .plaza-name{background:#edf0e9e8}.plaza-player.is-away .plaza-name:after{content:' · 자리 유지';color:#687568;font-size:9px}
+.plaza-mobile-controls{display:none;align-items:center;gap:14px;padding:6px 8px;background:#edf5e8;border:1px solid #d0dfc9;border-radius:12px;color:#637663;font-size:12px;min-height:110px}
+.plaza-mobile-controls .plaza-joystick{position:relative;left:auto;bottom:auto;flex:0 0 88px;display:block;background:#fff9;border-color:#c7dac6}
+@media(pointer:coarse){.plaza-mobile-controls{display:flex}.plaza-map .plaza-joystick{display:none}}
+@media(max-width:600px){.plaza-card{max-height:96dvh}.plaza-map{height:clamp(200px,34dvh,310px)}.plaza-mobile-controls{min-height:100px}}
+
+/* Plaza 1.3 unified PC/mobile: one 1.6x-tall world, fixed viewport and following camera. */
+#ui .plaza-card{overflow:hidden!important;max-height:min(94dvh,900px)!important;min-height:0!important;box-sizing:border-box}
+#ui .plaza-map{flex:1 1 auto!important;min-height:160px!important;height:auto!important;max-height:none!important;overflow:hidden!important;overscroll-behavior:contain;touch-action:none;position:relative}
+#ui .plaza-world{position:absolute;left:0;top:0;width:100%;height:160%;will-change:transform;transition:transform .09s linear;background-color:#d7e7cf;background-image:linear-gradient(90deg,#ffffff35 1px,transparent 1px),linear-gradient(#ffffff35 1px,transparent 1px);background-size:30px 30px;}
+#ui .plaza-world .plaza-path-h{top:44%;height:12%;background:repeating-linear-gradient(90deg,#e7d8bc 0 27px,#d2bfa3 28px 30px)}
+#ui .plaza-world .plaza-path-v{left:43%;width:14%;background:repeating-linear-gradient(0deg,#e7d8bc 0 27px,#d2bfa3 28px 30px)}
+#ui .plaza-world .plaza-fountain{width:76px;height:76px;background:radial-gradient(circle,#e4f8fa 0 9%,#83c2d3 12% 60%,#6faabd 70%)}
+#ui .plaza-world .plaza-garden{height:16%;width:22%;border-radius:18px;box-shadow:0 3px 0 #91ad81}
+#ui .plaza-world .plaza-garden-a,#ui .plaza-world .plaza-garden-b{top:8%}
+#ui .plaza-world .plaza-garden-c,#ui .plaza-world .plaza-garden-d{bottom:8%}
+#ui .plaza-world .plaza-bench-a{top:31%;left:20%}
+#ui .plaza-world .plaza-bench-b{bottom:31%;right:20%}
+#ui .plaza-world .plaza-player{transition:left .12s linear,top .12s linear}
+#ui .plaza-mobile-controls{flex-shrink:0;touch-action:none}
+#ui .plaza-actions,#ui .plaza-compose,#ui .plaza-head,#ui .plaza-hint{flex-shrink:0}
+#ui .plaza-chat{flex:0 0 80px;min-height:0;overscroll-behavior:contain}
+@media(max-width:600px){#ui .plaza-card{max-height:96dvh!important;gap:5px!important;padding:10px!important}#ui .plaza-map{height:auto!important;min-height:145px!important}#ui .plaza-chat{flex-basis:65px;height:65px}#ui .plaza-mobile-controls{min-height:96px}}
+
+/* Plaza 1.4: shared PC/mobile full-viewport layout, 2x avatars, no page scrolling. */
+#ui [data-screen="plaza"].gacha-modal{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-height:100dvh!important;display:flex;align-items:stretch!important;justify-content:center!important;overflow:hidden!important;padding:env(safe-area-inset-top) 8px env(safe-area-inset-bottom)!important;box-sizing:border-box;overscroll-behavior:none}
+#ui [data-screen="plaza"].gacha-modal[aria-hidden="true"]{display:none!important}
+#ui [data-screen="plaza"] .plaza-card{height:100%!important;max-height:100%!important;width:min(100%,920px)!important;max-width:920px!important;margin:0!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;box-sizing:border-box!important;padding:12px!important;gap:6px!important}
+#ui [data-screen="plaza"] .plaza-map{flex:1 1 0!important;height:0!important;min-height:90px!important;max-height:none!important}
+#ui [data-screen="plaza"] .plaza-world{height:100%!important}
+#ui [data-screen="plaza"] .plaza-player{width:92px!important;height:92px!important}
+#ui [data-screen="plaza"] .plaza-head{min-height:32px}
+#ui [data-screen="plaza"] .plaza-chat{flex:0 0 68px!important;height:68px!important}
+#ui [data-screen="plaza"] .plaza-mobile-controls{min-height:88px!important;padding:2px 8px!important}
+#ui [data-screen="plaza"] .plaza-hint{margin:0!important}
+@media(max-width:600px){#ui [data-screen="plaza"] .plaza-card{padding:8px!important;gap:4px!important}#ui [data-screen="plaza"] .plaza-player{width:92px!important;height:92px!important}#ui [data-screen="plaza"] .plaza-chat{flex-basis:54px!important;height:54px!important}#ui [data-screen="plaza"] .plaza-mobile-controls{min-height:82px!important}}
+
+/* Plaza 1.5: user-provided background; same scene for PC/mobile. */
+#ui [data-screen="plaza"] .plaza-world{background:#dce9c7 url('/assets/plaza/plaza_background.png') center center / 100% 100% no-repeat!important;}
+#ui [data-screen="plaza"] .plaza-path-h,#ui [data-screen="plaza"] .plaza-path-v,#ui [data-screen="plaza"] .plaza-fountain,#ui [data-screen="plaza"] .plaza-garden,#ui [data-screen="plaza"] .plaza-bench{display:none!important;}
+#ui [data-screen="plaza"] .plaza-players{position:absolute;inset:0;}
+
+/* Plaza 1.6: identical avatar size across desktop/mobile, prevent iOS input focus zoom. */
+#ui [data-screen="plaza"] .plaza-player{width:64.4px!important;height:64.4px!important}
+#ui [data-screen="plaza"] .plaza-compose input,
+#ui [data-screen="plaza"] input.plaza-input{font-size:16px!important;line-height:1.35!important;min-height:40px;box-sizing:border-box}
+@media(max-width:600px){#ui [data-screen="plaza"] .plaza-player{width:64.4px!important;height:64.4px!important}}
+
+/* Plaza personal shops: same UI on desktop and mobile, no new assets. */
+#ui [data-screen="plaza"] .plaza-shop-panel{flex:0 1 auto;max-height:38dvh;overflow:auto;border:1px solid #c8d9c3;background:#f8fbf5;border-radius:10px;padding:10px;color:#334a36;font-size:13px}
+#ui [data-screen="plaza"] .plaza-shop-panel[hidden]{display:none!important}
+#ui [data-screen="plaza"] .plaza-shop-panel button{padding:6px 9px;border:1px solid #b8cdb9;border-radius:7px;background:#fff;color:#344b3b;cursor:pointer}
+#ui [data-screen="plaza"] .plaza-shop-title{display:flex;justify-content:space-between;align-items:center}
+#ui [data-screen="plaza"] .plaza-shop-list{padding:6px 0;border-top:1px solid #dce7d6}
+#ui [data-screen="plaza"] .plaza-shop-list>div{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:5px 0}
+#ui [data-screen="plaza"] .plaza-shop-panel input{font-size:16px;width:100px;min-width:0}
+
+#ui [data-screen="plaza"] .plaza-shop-sign{position:absolute;z-index:4;transform:translate(-50%,-115px);background:#fff9e8;border:1px solid #d8c69d;border-radius:8px;padding:3px 7px;font-size:11px;color:#55462c;cursor:pointer;white-space:nowrap;box-shadow:0 2px 4px #0002}
+
+/* Pet system: one shared PC/mobile layout, pet 20% of player width */
+#ui [data-screen="plaza"] .plaza-player img.plaza-pet{position:absolute!important;width:20%!important;height:20%!important;max-width:none!important;object-fit:contain!important;left:83%!important;top:78%!important;z-index:3;pointer-events:none;transition:transform .12s linear}
+#ui [data-screen="plaza"] .pet-item-image{width:38px;height:38px;object-fit:contain;flex:none}
+#ui [data-screen="plaza"] .plaza-shop-list>div{display:flex;justify-content:flex-start;flex-wrap:wrap;gap:8px}
+#ui [data-screen="plaza"] .plaza-shop-list>div>span{flex:1;min-width:100px}
+
+/* Community: shared PC/mobile flyout, same visual system as My Room. */
+.gacha-screen .community-menu { position:relative; width:100%; flex-shrink:0; overflow:visible !important; z-index:90; }
+.gacha-screen .community-menu > .nav-button { width:100%; }
+.gacha-screen .community-menu:has(.community-options:not([hidden])) { z-index:910 !important; }
+.gacha-screen .community-options[hidden] { display:none !important; }
+.gacha-screen .community-options:not([hidden]) { display:flex !important; flex-direction:column; gap:4px !important; position:absolute !important; left:calc(100% + 7px) !important; right:auto !important; top:0 !important; width:70px !important; z-index:950 !important; filter:drop-shadow(0 3px 5px #394b3a35); }
+.gacha-screen .community-options .nav-button { display:flex; align-items:center; justify-content:center; width:100% !important; min-height:24px !important; height:25px !important; padding:3px 2px !important; font-size:9px !important; line-height:1 !important; border-radius:11px !important; gap:2px !important; white-space:nowrap !important; background:linear-gradient(145deg,#fffdfa,#e9f9f0) !important; border-color:#b9e6d0 !important; box-shadow:0 3px 0 #a4d7c0,0 5px 12px #7cba9b25 !important; }
+.gacha-screen .community-options .chiikawa-tab-icon { display:inline-flex !important; width:15px !important; height:15px !important; flex:0 0 15px !important; align-items:center; justify-content:center; }
+.gacha-screen .community-options .chiikawa-tab-icon img { display:block; width:100% !important; height:100% !important; object-fit:contain; }
+.gacha-screen .nav-community { position:relative; }
+.gacha-screen .nav-community:has(+ .community-options .announcement-dot:not([hidden])) .community-notice-dot,
+.gacha-screen .nav-community:has(+ .community-options .global-chat-dot:not([hidden])) .community-notice-dot { display:block !important; position:absolute; right:5px; top:4px; width:6px; height:6px; border-radius:50%; background:#ef647b; }
 
 
-/* Fix first-visit notification: the earlier sibling rule could hide the
-   tutorial dot appended after deployment/weed/claw indicators. */
-#ui button[data-action] > .geongi-first-menu-dot:not([hidden]) {
-  display:block!important;
-  visibility:visible!important;
-  opacity:1!important;
-  position:absolute!important;
-  top:3px!important;
-  right:3px!important;
-  z-index:30!important;
+/* Pet menu and dedicated pet screen — same layout on desktop and mobile. */
+.gacha-screen .nav-pets {order:100; width:100%; flex-shrink:0}
+.gacha-screen .nav-pets .chiikawa-tab-icon img {width:100%;height:100%;object-fit:contain}
+.pets-card {width:min(540px,calc(100vw - 24px));max-height:calc(100dvh - 36px);overflow-y:auto}
+.pets-heading {display:flex;align-items:center;gap:14px;margin:0 0 20px}
+.pets-heading > img {width:70px;height:70px;object-fit:contain}
+.pets-heading h2 {margin:0 0 5px}
+.pets-heading p {margin:0;opacity:.7;font-size:13px}
+.pets-tab-content {display:grid;gap:14px}
+.pets-section {border:1px solid rgba(120,120,120,.2);border-radius:14px;padding:16px}
+.pets-section-title {display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.pets-section-title span {font-size:12px;opacity:.7}
+.pets-box-info {display:flex;align-items:center;gap:14px}
+.pets-box-info img {width:86px;height:86px;object-fit:contain;flex:none}
+.pets-box-info p {margin:6px 0;font-size:13px}
+.pets-box-info small {opacity:.7}
+.pets-box-actions {display:flex;flex-wrap:wrap;gap:8px;max-height:180px;overflow-y:auto;margin-top:14px}
+.pets-box-actions button {border:1px solid #cda9c1;border-radius:9px;background:#f7e6f1;padding:9px 13px;color:#4e3547;cursor:pointer;font:inherit}
+.pets-coming p {font-size:13px;opacity:.75;margin:0}
+
+/* Pet management and batch-opening controls, shared across PC and mobile */
+.pets-owned-list{display:grid;gap:9px;max-height:340px;overflow-y:auto}
+.pets-owned-card{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid rgba(120,120,120,.2);border-radius:12px;min-width:0}
+.pets-owned-card>img{width:60px;height:60px;object-fit:contain;flex:none}
+.pets-owned-info{display:grid;gap:5px;flex:1;min-width:0}
+.pets-owned-info small,.pets-muted{opacity:.7;font-size:12px}
+.pets-owned-card button{border:1px solid #cda9c1;border-radius:9px;background:#f7e6f1;padding:9px 13px;color:#4e3547;cursor:pointer;flex:none}
+.pets-owned-card button:disabled,.pets-box-actions button:disabled{opacity:.5;cursor:not-allowed}
+.pets-bonus-note{font-size:13px;margin:0 0 12px}
+.pets-open-result{font-size:13px;margin:8px 0 0}
+
+/* Pet 1.4: fixed-size tab panel and scrollable inventory, shared PC/mobile */
+.pets-card{width:min(560px,calc(100vw - 24px));height:min(620px,calc(100dvh - 32px));max-height:calc(100dvh - 32px);display:flex;flex-direction:column;overflow:hidden}
+.pets-heading{margin:0 0 10px;flex:none}.pets-heading>img{width:48px;height:48px}
+.pets-tab-content{display:flex;flex-direction:column;gap:10px;min-height:0;flex:1;overflow:hidden}
+.pets-switch,.pets-groups{display:flex;gap:6px;flex:none}
+.pets-switch button,.pets-groups button{flex:1;border:1px solid rgba(120,120,120,.2);border-radius:9px;padding:10px 6px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.pets-switch button.active,.pets-groups button.active{background:#f7e6f1;color:#4e3547;border-color:#cda9c1;font-weight:700}
+.pets-section.pets-compact{padding:12px;min-height:0;display:flex;flex-direction:column;gap:10px;flex:1;overflow:hidden}
+.pets-box-info img{width:74px;height:74px}.pets-box-info p{margin:3px 0}
+.pets-box-actions{margin-top:0;max-height:none;overflow:visible;align-items:center}
+.pets-open-count{width:70px;min-width:0;padding:8px;border:1px solid #cda9c1;border-radius:8px;font-size:16px}
+.pets-owned-list{max-height:none;overflow-y:auto;min-height:0;flex:1;overscroll-behavior:contain}
+.pets-owned-card{padding:7px}.pets-owned-card>img{width:48px;height:48px}
+.pets-equipped-status{font-size:13px;margin:0}.pets-empty{font-size:13px;opacity:.7}
+
+.toon-hero .toon-equipped-pet{position:absolute;right:5%;bottom:4%;width:20%;height:auto;object-fit:contain;z-index:5;pointer-events:none}
+.pets-result-overlay{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.pets-result-dialog{width:min(440px,100%);max-height:85dvh;overflow:auto;background:#fffafc;color:#43313b;border:2px solid #e7c8da;border-radius:18px;padding:20px;text-align:center;box-shadow:0 14px 45px #0004}
+.pets-result-dialog h3{margin:0 0 8px}.pets-result-dialog p{margin:0 0 16px}
+.pets-result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;margin-bottom:18px}
+.pets-result-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:12px;background:#f8eaf2;padding:12px;font-size:13px}
+.pets-result-item img{width:62px;height:62px;object-fit:contain}
+.pets-result-dialog>button{border:0;background:#edc3dc;color:#493044;border-radius:10px;padding:10px 28px;font:inherit;font-weight:bold;cursor:pointer}
+
+/* Pet-box reveal: reuse existing box/pet artwork; no extra assets or layout shifts. */
+.pets-reveal-dialog{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:310px;overflow:hidden}
+.pets-reveal-stage{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:185px;overflow:hidden;isolation:isolate}
+.pets-reveal-box{width:140px;height:140px;object-fit:contain;animation:pets-box-bounce .55s ease-in-out infinite alternate;will-change:transform}
+.pets-reveal-opening .pets-reveal-box{animation:pets-box-open .8s ease-in forwards}
+.pets-reveal-stage::before{content:'';position:absolute;inset:15px 10%;border-radius:50%;background:radial-gradient(circle,rgba(255,221,117,.7),rgba(255,221,117,0) 65%);opacity:0;transform:scale(.4);pointer-events:none}
+.pets-reveal-opening::before{animation:pets-box-glow .8s ease-out forwards}
+.pets-reveal-finished{height:auto;min-height:185px;max-height:45dvh;overflow:auto}
+.pets-reveal-finished::before{display:none}
+.pets-reveal-hint{font-size:14px;margin:10px 0!important}
+.pets-reveal-prizes{width:100%;max-height:42dvh;overflow-y:auto;animation:pets-prize-appear .35s ease-out both}
+.pets-win{animation:pets-prize-appear .45s ease-out both}
+.pets-miss strong{font-size:24px;color:#8a7280}
+@keyframes pets-box-bounce{from{transform:translateY(3px) rotate(-5deg)}to{transform:translateY(-7px) rotate(5deg)}}
+@keyframes pets-box-open{0%{transform:scale(1) rotate(0)}35%{transform:scale(1.08) rotate(-12deg)}60%{transform:scale(1.18) rotate(12deg);opacity:1}100%{transform:scale(1.6) rotate(0);opacity:0}}
+@keyframes pets-box-glow{0%{opacity:0;transform:scale(.4)}60%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.7)}}
+@keyframes pets-prize-appear{from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.pets-reveal-box,.pets-reveal-opening .pets-reveal-box,.pets-reveal-opening::before,.pets-reveal-prizes,.pets-win{animation:none!important}}
+
+/* Pet 1.9: compact two-panel layout, doubled equipped pet, reliable result dialog */
+.toon-hero .toon-equipped-pet{width:40%;right:-4%;bottom:1%;max-width:none}
+.pets-card{height:auto;min-height:0;max-height:min(580px,calc(100dvh - 24px));padding:16px!important;gap:8px;overflow:hidden}
+.pets-heading{margin:0 0 4px;gap:9px}.pets-heading>img{width:44px;height:44px}
+.pets-tab-content{flex:0 1 auto;min-height:0;gap:8px}
+.pets-section.pets-compact{flex:0 1 auto;gap:8px;padding:12px;min-height:0;overflow:hidden}
+.pets-box-info{gap:10px}.pets-box-info img{width:70px;height:70px}
+.pets-box-actions{margin-top:4px;gap:8px}.pets-box-actions button{flex:1;white-space:nowrap}
+.pets-owned-list{max-height:min(330px,42dvh);overflow:auto;overscroll-behavior:contain}
+.pets-result-overlay{z-index:2147483647;pointer-events:auto}
+.pets-result-dialog{position:relative;pointer-events:auto;max-height:calc(100dvh - 32px);overflow:auto}
+.pets-result-dismiss{position:relative;z-index:3;min-height:44px;touch-action:manipulation;pointer-events:auto}
+@media(max-width:480px){.pets-card{padding:12px!important}.pets-section.pets-compact{padding:10px}.pets-box-info img{width:62px;height:62px}.pets-box-actions button{padding:9px 7px}}
+
+.pet-catalog-locked .friend-portrait{filter:grayscale(1);opacity:.5}.pet-catalog-grid{overflow-y:auto;min-height:0}.pets-confirm-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}.pets-confirm-actions button{padding:10px 18px;border-radius:10px;border:1px solid #cda9c1;background:#f7e6f1;color:#4e3547;font:inherit;cursor:pointer}.weed-detail-button{margin:8px auto;display:block}
+
+.pet-catalog-grid .friend-card{min-width:0}.pet-catalog-grid .friend-portrait img{max-width:100%;max-height:100%;object-fit:contain}
+
+/* 2.1: plaza pet is the same 40% relative size as the lobby pet. */
+#ui [data-screen="plaza"] .plaza-player img.plaza-pet{width:40%!important;height:40%!important;left:96%!important;top:67%!important;z-index:3;transform:none!important;animation:none!important;pointer-events:none}
+#ui [data-screen="plaza"] .plaza-player[data-emote] img.plaza-pet{animation:none!important;transform:none!important}
+/* Personal shop is an independent floating panel: opening it must not shrink the walking map. */
+#ui [data-screen="plaza"] .plaza-card{position:relative}
+#ui [data-screen="plaza"] .plaza-shop-panel:not([hidden]){position:absolute;z-index:25;top:64px;right:12px;width:min(365px,calc(100% - 24px));max-height:min(65dvh,510px);overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;background:#fffdf8;border:1px solid #dcc8b3;border-radius:16px;box-shadow:0 8px 32px #3c35283d;padding:14px;display:flex;flex-direction:column;gap:10px}
+#ui [data-screen="plaza"] .plaza-shop-panel .plaza-shop-title{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1px solid #e8ddd1;position:sticky;top:-14px;background:#fffdf8;z-index:1}
+#ui [data-screen="plaza"] .plaza-shop-panel .plaza-shop-title b{font-size:16px}
+#ui [data-screen="plaza"] .plaza-shop-panel .plaza-shop-list{display:flex;flex-direction:column;gap:6px;border:1px solid #eae1d6;border-radius:12px;padding:10px;background:#fff}
+#ui [data-screen="plaza"] .plaza-shop-panel .plaza-shop-list>div{display:flex;align-items:center;flex-wrap:wrap;gap:7px;border-bottom:1px solid #f1ebe3;padding:7px 0}
+#ui [data-screen="plaza"] .plaza-shop-panel .plaza-shop-list>div:last-child{border-bottom:0}
+#ui [data-screen="plaza"] .plaza-shop-panel .plaza-shop-list>div>span{flex:1;min-width:95px}
+#ui [data-screen="plaza"] .plaza-shop-panel .plaza-shop-list input{width:110px;max-width:100%}
+#ui [data-screen="plaza"] .plaza-shop-panel .plaza-shop-list img{width:36px;height:36px;object-fit:contain}
+@media(max-width:600px){#ui [data-screen="plaza"] .plaza-shop-panel:not([hidden]){top:50px;right:7px;width:min(320px,calc(100% - 14px));max-height:48dvh;padding:10px}}
+
+/* Pet grade borders; preserve one shared layout on PC and mobile */
+.pet-grade-rare{--pet-grade-color:#3b82f6}.pet-grade-epic{--pet-grade-color:#ef4444}.pet-grade-unique{--pet-grade-color:#a855f7}.pet-grade-normal{--pet-grade-color:#b4b4b4}
+.pets-owned-card[class*="pet-grade-"],.pets-result-item[class*="pet-grade-"],.pet-catalog-grade-grid .friend-card{border:2px solid var(--pet-grade-color,#b4b4b4);border-radius:12px}
+.pets-box-grade-select{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.pets-box-grade-select button{min-width:0;padding:8px 2px;font-size:12px;border:1px solid var(--pet-grade-color,#bbb);border-radius:8px;background:transparent;color:inherit;cursor:pointer}.pets-box-grade-select button.active{border-width:2px;background:rgba(150,150,150,.10);font-weight:700}
+.pet-catalog-grade-title{font-weight:700;border-left:4px solid var(--pet-grade-color);padding:5px 9px;margin-top:8px}.pet-catalog-grade-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.pet-catalog-grade-grid .friend-card{min-width:0;padding:6px}.pet-catalog-grade-grid .friend-portrait{max-width:100%;min-height:44px}.pet-catalog-grade-grid .friend-portrait img{max-width:100%;max-height:75px;object-fit:contain}.pet-catalog-grid{display:block;overflow-y:auto}
+
+/* 2.3: collection uses the same card-based language as the character catalog */
+#ui .pet-catalog-grid{display:flex;flex-direction:column;gap:15px;overflow-y:auto;padding:8px 3px 14px}
+#ui .pet-collection-section{--pet-grade-color:#b4b4b4;min-width:0}
+#ui .pet-collection-section.pet-grade-rare{--pet-grade-color:#3b82f6}
+#ui .pet-collection-section.pet-grade-epic{--pet-grade-color:#ef4444}
+#ui .pet-collection-section.pet-grade-unique{--pet-grade-color:#a855f7}
+#ui .pet-collection-heading{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:0 0 9px;padding:8px 11px;background:#fff9f0;border:1px solid #e8ddcc;border-left:5px solid var(--pet-grade-color);border-radius:10px;color:#554638}
+#ui .pet-collection-heading strong{font-size:15px}
+#ui .pet-collection-heading span{font-size:11px;color:#806c5c;flex:1}
+#ui .pet-collection-heading small{font-size:12px;font-weight:800}
+#ui .pet-collection-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+#ui .pet-collection-card{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;min-width:0;padding:10px 5px;border:2px solid var(--pet-grade-color);border-radius:14px;background:linear-gradient(165deg,#fffefb,#fff4e8);box-shadow:0 3px 7px #72533d19;text-align:center;box-sizing:border-box}
+#ui .pet-collection-card.is-locked{border-color:#d9d5d0;background:#f5f3ef;color:#9b9791}
+#ui .pet-collection-portrait{width:100%;height:92px;display:flex;align-items:center;justify-content:center;border-radius:11px;background:#fff9f2}
+#ui .pet-collection-portrait img{max-width:100%;max-height:100%;object-fit:contain}
+#ui .pet-collection-portrait span{font-size:34px;color:#c8c3be;font-weight:800}
+#ui .pet-collection-card b{font-size:12px;line-height:1.25;overflow-wrap:anywhere}
+#ui .pet-collection-card small{font-size:10px;color:#88796c}
+@media(max-width:600px){#ui .pet-collection-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#ui .pet-collection-portrait{height:76px}#ui .pet-collection-card{padding:8px 4px}}
+/* Move companion directly beside the player's feet, preserving the 40% pet size. */
+#ui [data-screen="plaza"] .plaza-player img.plaza-pet{left:68%!important;top:62%!important;width:40%!important;height:40%!important}
+/* In-game feedback replaces browser alert/confirm in the plaza. */
+#ui [data-screen="plaza"] .plaza-card{position:relative}
+#ui [data-screen="plaza"] .plaza-game-notice{position:absolute;z-index:70;left:50%;bottom:108px;transform:translate(-50%,12px);opacity:0;pointer-events:none;max-width:min(440px,90%);padding:11px 17px;background:#fff9e9;border:1px solid #d7bc95;border-radius:13px;box-shadow:0 6px 24px #44342333;color:#57402c;font-size:13px;font-weight:700;text-align:center;transition:opacity .18s,transform .18s}
+#ui [data-screen="plaza"] .plaza-game-notice.is-visible{opacity:1;transform:translate(-50%,0)}
+#ui [data-screen="plaza"] .plaza-game-overlay{position:absolute;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;background:#27211b66;border-radius:18px;padding:15px}
+#ui [data-screen="plaza"] .plaza-game-dialog{width:min(340px,100%);padding:22px;background:#fffaf1;border:2px solid #d9c4a5;border-radius:17px;box-shadow:0 12px 38px #21190f55;color:#534536;text-align:center}
+#ui [data-screen="plaza"] .plaza-game-dialog h3{margin:0 0 9px;font-size:18px}
+#ui [data-screen="plaza"] .plaza-game-dialog p{margin:0 0 20px;line-height:1.6}
+#ui [data-screen="plaza"] .plaza-game-dialog>div{display:flex;justify-content:center;gap:10px}
+#ui [data-screen="plaza"] .plaza-game-dialog button{min-width:90px;padding:10px 13px;border:1px solid #c9ad86;border-radius:10px;background:#fff;color:#54412d;font-weight:700;cursor:pointer}
+#ui [data-screen="plaza"] .plaza-game-dialog button[data-choice="yes"]{background:#dcebd9;border-color:#9dbb9c}
+/* Larger, readable community and shop dropdowns on the same PC/mobile layout. */
+#ui .community-options:not([hidden]),#ui .market-options:not([hidden]){width:124px!important;gap:7px!important;padding:9px!important;border:1px solid #d8e5d6!important;border-radius:13px!important;background:#fffdf8!important;box-shadow:0 7px 23px #243a292b!important;filter:none!important;box-sizing:border-box}
+#ui .community-options .nav-button,#ui .market-options .nav-button{width:100%!important;min-height:38px!important;height:auto!important;padding:7px 8px!important;border-radius:9px!important;font-size:12px!important;line-height:1.25!important;justify-content:flex-start!important;gap:7px!important}
+#ui .community-options .chiikawa-tab-icon,#ui .market-options .chiikawa-tab-icon{width:20px!important;height:20px!important;flex-basis:20px!important}
+
+/* 2.6: compact menu popovers and equal-height pet tabs (shared desktop/mobile). */
+#ui .community-options:not([hidden]),#ui .market-options:not([hidden]){
+  width:94px!important;max-width:94px!important;padding:5px!important;gap:4px!important;
+  border-radius:11px!important;box-sizing:border-box!important;
 }
-/* Only one visible indicator: when guide is pending, all other dots yield. */
-#ui button[data-action]:has(> .geongi-first-menu-dot:not([hidden])) > :is(
-  .deployment-reset-dot,.announcement-dot,.global-chat-dot,
-  .wild-weed-alert-dot,.expedition-entry-dot,.geongi-keyring-dot,
-  .geongi-equipment-dot,.pepero-sale-dot
-):not([hidden]) {display:none!important;}
-/* Top-level activity button must remain visible while any child guide is unread. */
-#ui .nav-activity > .geongi-first-menu-dot:not([hidden]) {
-  display:block!important;
-  visibility:visible!important;
-  opacity:1!important;
+#ui .community-options .nav-button,#ui .market-options .nav-button{
+  width:100%!important;min-height:28px!important;height:30px!important;
+  padding:4px 5px!important;font-size:10px!important;gap:4px!important;
+  line-height:1.1!important;border-radius:8px!important;
 }
+#ui .community-options .chiikawa-tab-icon,#ui .market-options .chiikawa-tab-icon{
+  width:16px!important;height:16px!important;flex-basis:16px!important;
+}
+#ui .pets-card{height:min(690px,calc(100dvh - 24px))!important;min-height:0!important;max-height:calc(100dvh - 24px)!important;display:flex!important;flex-direction:column!important}
+#ui .pets-tab-content{flex:1 1 auto!important;min-height:0!important;overflow:hidden!important}
+#ui .pets-section.pets-compact{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;justify-content:flex-start!important}
+#ui .pets-owned-list{flex:1 1 auto!important;max-height:none!important;min-height:0!important;overflow-y:auto!important}
+.pets-result-dismiss:disabled{opacity:.5!important;cursor:wait!important;pointer-events:none!important}
+
+/* 2.9: restore the original My Room-style flyouts for Community and Shop.
+   Override the oversized 2.3/2.6 popover rules without affecting My Room. */
+#ui.gacha-screen .community-options:not([hidden]),
+#ui.gacha-screen .market-options:not([hidden]),
+#ui .gacha-screen .community-options:not([hidden]),
+#ui .gacha-screen .market-options:not([hidden]){
+  display:flex!important;flex-direction:column!important;position:absolute!important;
+  left:calc(100% + 7px)!important;right:auto!important;top:0!important;
+  width:70px!important;max-width:70px!important;padding:0!important;
+  gap:4px!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+  filter:drop-shadow(0 3px 5px #394b3a35)!important;z-index:950!important;
+}
+#ui.gacha-screen .community-options .nav-button,
+#ui.gacha-screen .market-options .nav-button,
+#ui .gacha-screen .community-options .nav-button,
+#ui .gacha-screen .market-options .nav-button{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;min-height:25px!important;height:25px!important;
+  padding:3px 2px!important;font-size:9px!important;line-height:1!important;
+  gap:2px!important;border-radius:11px!important;white-space:nowrap!important;
+  background:linear-gradient(145deg,#fffdfa,#e9f9f0)!important;
+  border:1px solid #b9e6d0!important;
+  box-shadow:0 3px 0 #a4d7c0,0 5px 12px #7cba9b25!important;
+}
+#ui.gacha-screen .community-options .chiikawa-tab-icon,
+#ui.gacha-screen .market-options .chiikawa-tab-icon,
+#ui .gacha-screen .community-options .chiikawa-tab-icon,
+#ui .gacha-screen .market-options .chiikawa-tab-icon{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:15px!important;height:15px!important;flex:0 0 15px!important;
+}
+
+/* 2.9: use the fixed pet panel height for a larger box preview and balanced
+   vertical layout; Pet Management keeps the exact same outer panel height. */
+#ui .pets-tab-content:has(.pets-box-grade-select) .pets-section.pets-compact{
+  display:flex!important;flex-direction:column!important;justify-content:flex-start!important;
+  gap:clamp(12px,2.5dvh,24px)!important;padding:clamp(14px,3dvh,24px)!important;
+  overflow-y:auto!important;
+  background:linear-gradient(180deg,#fffafc 0%,#fffdf9 100%);
+}
+#ui .pets-tab-content:has(.pets-box-grade-select) .pets-box-grade-select{
+  flex:none!important;gap:6px!important;
+}
+#ui .pets-tab-content:has(.pets-box-grade-select) .pets-box-info{
+  flex:1 1 auto!important;min-height:160px!important;
+  display:flex!important;flex-direction:column!important;justify-content:center!important;
+  align-items:center!important;text-align:center!important;gap:12px!important;
+}
+#ui .pets-tab-content:has(.pets-box-grade-select) .pets-box-info img{
+  width:clamp(118px,21dvh,180px)!important;
+  height:clamp(118px,21dvh,180px)!important;
+  max-width:65%!important;object-fit:contain!important;
+  filter:drop-shadow(0 7px 9px #a96c8c29);
+}
+#ui .pets-tab-content:has(.pets-box-grade-select) .pets-box-info strong{font-size:16px!important}
+#ui .pets-tab-content:has(.pets-box-grade-select) .pets-box-info p{margin:7px 0 5px!important;line-height:1.5!important}
+#ui .pets-tab-content:has(.pets-box-grade-select) .pets-box-info small{display:block;line-height:1.5!important}
+#ui .pets-tab-content:has(.pets-box-grade-select) .pets-box-actions{
+  flex:none!important;width:100%!important;justify-content:center!important;
+  padding:10px 0 2px!important;gap:8px!important;
+}
+#ui .pets-tab-content:has(.pets-box-grade-select) .pets-box-actions button{min-height:42px!important}
+@media(max-height:550px){
+  #ui .pets-tab-content:has(.pets-box-grade-select) .pets-box-info{min-height:100px!important;gap:5px!important}
+  #ui .pets-tab-content:has(.pets-box-grade-select) .pets-box-info img{width:100px!important;height:100px!important}
+}
+
+/* Plaza market redesign 3.0: original game artwork retained */
+#ui [data-screen="plaza"] .plaza-card{background:#fffaf3!important;border-radius:20px!important;gap:8px!important}
+#ui [data-screen="plaza"] .plaza-head{padding:2px 36px 4px 4px!important}
+#ui [data-screen="plaza"] .plaza-head h2{font-size:19px!important;color:#594839}
+#ui [data-screen="plaza"] .plaza-status{font-size:11px!important;color:#89735d}
+#ui [data-screen="plaza"] .plaza-map{border:2px solid #e3d0b7!important;border-radius:16px!important;box-shadow:inset 0 0 0 3px #fff8,0 3px 12px #7e65421a!important}
+#ui [data-screen="plaza"] .plaza-actions{display:flex!important;align-items:center;gap:12px;flex-wrap:wrap}
+#ui [data-screen="plaza"] .plaza-actions button{background:#f6dfd9!important;border:1px solid #dcaeaa!important;color:#6b4546!important;font-weight:800!important;padding:10px 18px!important;border-radius:12px!important}
+#ui [data-screen="plaza"] .plaza-trade-caption{font-size:11px;color:#8e7b68}
+#ui [data-screen="plaza"] .plaza-chat{border:1px solid #e9dcca;background:#fffefa!important}
+#ui [data-screen="plaza"] .plaza-shop-sign{background:#fff5d9!important;border:1px solid #cbb48a!important;border-radius:12px!important;padding:6px 9px!important;font-weight:800!important;transform:translate(-50%,-104px)!important}
+#ui [data-screen="plaza"] .plaza-player[data-emote] img{animation:none!important;transform:none!important}
+#ui [data-screen="plaza"] .plaza-shop-panel:not([hidden]){top:48px!important;right:10px!important;width:min(600px,calc(100% - 20px))!important;max-height:min(76dvh,690px)!important;padding:0!important;gap:0!important;border-radius:19px!important;background:#fffaf4!important;border:1px solid #e3cbb7!important;box-shadow:0 14px 45px #47352655!important}
+#ui [data-screen="plaza"] .plaza-shop-panel .plaza-shop-title{position:sticky!important;top:0!important;display:flex;align-items:center;justify-content:space-between;padding:16px 17px!important;background:#fffaf4!important;border-bottom:1px solid #eadbd0!important;z-index:3}
+#ui [data-screen="plaza"] .plaza-shop-title strong{font-size:18px;color:#5a443b}
+#ui [data-screen="plaza"] .plaza-shop-title small{display:block;font-size:11px;color:#9a8574;margin-top:3px}
+#ui [data-screen="plaza"] .plaza-market-tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:10px 14px;background:#fffaf4}
+#ui [data-screen="plaza"] .plaza-market-tabs button{padding:11px 5px!important;background:#fff!important;border:1px solid #e8d6c9!important;font-weight:700!important;border-radius:11px!important}
+#ui [data-screen="plaza"] .plaza-market-tabs button.is-selected{background:#f9e5e8!important;border-color:#dfaebb!important;color:#8c4e66!important}
+#ui [data-screen="plaza"] .plaza-market-body{overflow-y:auto;min-height:120px;padding:6px 14px 18px}
+#ui [data-screen="plaza"] .plaza-market-intro{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 13px}
+#ui [data-screen="plaza"] .plaza-market-intro b{color:#56473c;font-size:14px}
+#ui [data-screen="plaza"] .plaza-market-intro em{font-style:normal;color:#b45d77}
+#ui [data-screen="plaza"] .plaza-market-intro span{color:#978475;font-size:11px}
+#ui [data-screen="plaza"] .plaza-market-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#ui [data-screen="plaza"] .plaza-market-item{min-width:0;display:flex;align-items:center;flex-wrap:wrap;gap:8px;background:white;border:1px solid #edddd0;border-radius:14px;padding:10px;box-shadow:0 2px 7px #604c3510}
+#ui [data-screen="plaza"] .plaza-market-art{width:60px;height:66px;flex:0 0 60px;background:#fff1f1;border-radius:12px;display:grid;place-items:center}
+#ui [data-screen="plaza"] .plaza-market-art img{width:55px;height:55px;object-fit:contain}
+#ui [data-screen="plaza"] .plaza-market-item-info{display:flex;flex:1 1 90px;min-width:0;flex-direction:column;gap:4px}
+#ui [data-screen="plaza"] .plaza-market-item-info strong{font-size:13px;color:#544437}
+#ui [data-screen="plaza"] .plaza-market-item-info small{font-size:10px;color:#9b8979}
+#ui [data-screen="plaza"] .plaza-market-item-info b{font-size:12px;color:#a75c78}
+#ui [data-screen="plaza"] .plaza-market-item>button{margin-left:auto;background:#f9e6eb!important;border-color:#e6b9c7!important;color:#8e4e66!important;font-weight:800}
+#ui [data-screen="plaza"] .plaza-market-own{font-size:11px;color:#9b8271}
+#ui [data-screen="plaza"] .plaza-market-status{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f8efe5;border:1px solid #e9d9c9;border-radius:14px;padding:13px;margin-bottom:14px}
+#ui [data-screen="plaza"] .plaza-market-status strong{display:block;font-size:14px}
+#ui [data-screen="plaza"] .plaza-market-status small{display:block;font-size:11px;color:#9b8271;margin-top:4px}
+#ui [data-screen="plaza"] .plaza-market-status button{white-space:nowrap;background:#e6f0df!important;font-weight:800}
+#ui [data-screen="plaza"] .plaza-market-section{background:#fff;border:1px solid #ecdfd2;border-radius:14px;padding:12px;margin-bottom:12px}
+#ui [data-screen="plaza"] .plaza-market-section h3{font-size:14px;margin:0 0 10px;color:#5b493c}
+#ui [data-screen="plaza"] .plaza-market-section h3 span{font-size:11px;font-weight:400;color:#9c8878}
+#ui [data-screen="plaza"] .plaza-market-tip{font-size:11px;line-height:1.5;color:#9b7e6e}
+#ui [data-screen="plaza"] .plaza-market-register,#ui [data-screen="plaza"] .plaza-market-myitem{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #f2e8e1}
+#ui [data-screen="plaza"] .plaza-market-register img,#ui [data-screen="plaza"] .plaza-market-myitem img{width:37px;height:37px;object-fit:contain}
+#ui [data-screen="plaza"] .plaza-market-register span,#ui [data-screen="plaza"] .plaza-market-myitem span{flex:1;min-width:66px;font-size:12px;font-weight:700}
+#ui [data-screen="plaza"] .plaza-market-register input{width:105px!important;max-width:25%;padding:7px;border:1px solid #dec8b9;border-radius:9px}
+#ui [data-screen="plaza"] .plaza-market-register button{white-space:nowrap;background:#f7e5e9!important}
+#ui [data-screen="plaza"] .plaza-market-myitem b{font-size:12px;color:#a45b73}
+#ui [data-screen="plaza"] .plaza-market-empty{font-size:12px;color:#947e70;text-align:center;padding:20px 9px;line-height:1.6}
+@media(max-width:600px){#ui [data-screen="plaza"] .plaza-shop-panel:not([hidden]){top:38px!important;right:5px!important;width:calc(100% - 10px)!important;max-height:72dvh!important}#ui [data-screen="plaza"] .plaza-market-grid{grid-template-columns:1fr 1fr;gap:6px}#ui [data-screen="plaza"] .plaza-market-item{padding:7px;gap:5px}#ui [data-screen="plaza"] .plaza-market-art{width:45px;height:48px;flex-basis:45px}#ui [data-screen="plaza"] .plaza-market-art img{width:42px;height:42px}#ui [data-screen="plaza"] .plaza-market-item-info{flex-basis:65px}#ui [data-screen="plaza"] .plaza-market-register{flex-wrap:wrap}#ui [data-screen="plaza"] .plaza-market-register input{max-width:none;width:100px!important}#ui [data-screen="plaza"] .plaza-trade-caption{display:none}}
+
+/* 3.1: All three submenu flyouts use the original My Room layout.
+   Overrides the older broad #ui rules and the 3.0 visual regression. */
+#ui.gacha-screen .community-options:not([hidden]),
+#ui.gacha-screen .market-options:not([hidden]),
+#ui.gacha-screen .myroom-options:not([hidden]),
+#ui .gacha-screen .community-options:not([hidden]),
+#ui .gacha-screen .market-options:not([hidden]),
+#ui .gacha-screen .myroom-options:not([hidden]){
+  display:flex!important;flex-direction:column!important;position:absolute!important;
+  left:calc(100% + 7px)!important;right:auto!important;top:0!important;
+  width:70px!important;max-width:70px!important;padding:0!important;gap:4px!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;filter:drop-shadow(0 3px 5px #394b3a35)!important;
+}
+#ui.gacha-screen .community-options .nav-button,
+#ui.gacha-screen .market-options .nav-button,
+#ui.gacha-screen .myroom-options .nav-button,
+#ui .gacha-screen .community-options .nav-button,
+#ui .gacha-screen .market-options .nav-button,
+#ui .gacha-screen .myroom-options .nav-button{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;min-height:25px!important;height:25px!important;
+  padding:3px 2px!important;font-size:9px!important;line-height:1!important;
+  gap:2px!important;border-radius:11px!important;white-space:nowrap!important;
+  background:linear-gradient(145deg,#fffdfa,#e9f9f0)!important;
+  border:1px solid #b9e6d0!important;
+  box-shadow:0 3px 0 #a4d7c0,0 5px 12px #7cba9b25!important;
+}
+#ui.gacha-screen .community-options .chiikawa-tab-icon,
+#ui.gacha-screen .market-options .chiikawa-tab-icon,
+#ui.gacha-screen .myroom-options .chiikawa-tab-icon,
+#ui .gacha-screen .community-options .chiikawa-tab-icon,
+#ui .gacha-screen .market-options .chiikawa-tab-icon,
+#ui .gacha-screen .myroom-options .chiikawa-tab-icon{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:15px!important;height:15px!important;flex:0 0 15px!important;
+  margin:0!important;padding:0!important;position:static!important;
+}
+#ui.gacha-screen .community-options .chiikawa-tab-icon img,
+#ui.gacha-screen .market-options .chiikawa-tab-icon img,
+#ui .gacha-screen .community-options .chiikawa-tab-icon img,
+#ui .gacha-screen .market-options .chiikawa-tab-icon img{
+  display:block!important;position:static!important;inset:auto!important;
+  width:100%!important;height:100%!important;max-width:100%!important;
+  object-fit:contain!important;transform:none!important;
+}
+
+/* 3.2 player shops */
+#ui [data-screen="plaza"] .plaza-shop-sign{display:flex;flex-direction:column;align-items:center;gap:2px;width:112px;max-width:112px;min-height:114px;box-sizing:border-box;transform:translate(-50%,-100%);padding:7px 6px 6px;border:2px solid #e8bc91;border-radius:15px;background:linear-gradient(180deg,#fff6e9,#ffe8d5);box-shadow:0 5px 0 #cfa885,0 7px 13px #4a33242a;color:#6b4552;cursor:pointer;z-index:5;white-space:normal}
+#ui [data-screen="plaza"] .plaza-stall-art{position:relative;display:block;width:66px;height:62px}
+#ui [data-screen="plaza"] .plaza-stall-art>img{width:60px;height:60px;object-fit:contain;display:block}
+#ui [data-screen="plaza"] .plaza-stall-art>img.plaza-stall-pet{position:absolute;right:-6px;bottom:0;width:25px;height:25px}
+#ui [data-screen="plaza"] .plaza-stall-title{display:block;max-width:100%;font-size:11px;font-weight:800;line-height:1.3;text-align:center;overflow-wrap:anywhere}
+#ui [data-screen="plaza"] .plaza-stall-hint{font-size:10px;color:#946c74;line-height:1.2}
+#ui [data-screen="plaza"] .plaza-shop-sign:focus-visible{outline:3px solid #8e74dc;outline-offset:3px}
+
+/* 3.3: battle rewards button inside lower controls; modal above all UI */
+.battle-screen .battle-bottom-tools{display:flex;justify-content:flex-end;align-items:center;padding:7px 10px;position:relative;z-index:1}
+.battle-screen .battle-bottom-tools .battle-drop-open{position:static!important;inset:auto!important;transform:none!important;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:7px 15px;border:1.5px solid #e3b8ca;border-radius:14px;background:#fff6fa;color:#765163;font-size:13px;font-weight:800;cursor:pointer;max-width:100%}
+.battle-drop-overlay:not([hidden]){position:fixed!important;inset:0!important;z-index:2147483000!important;display:flex!important;align-items:center;justify-content:center;background:#241a2c99;padding:16px;box-sizing:border-box;overflow-y:auto}
+.battle-drop-overlay[hidden]{display:none!important}
+.battle-drop-dialog{position:relative;width:min(100%,420px);max-height:min(85dvh,720px);overflow-y:auto;box-sizing:border-box;padding:18px;border-radius:20px;border:2px solid #f0c5d4;background:#fffdfb;box-shadow:0 16px 55px #23172360;color:#674e5d}
+.battle-drop-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.battle-drop-head h2{margin:3px 0 10px;font-size:21px}.battle-drop-close,.battle-drop-done{border:1px solid #e7bfd0;background:#fff1f7;color:#765163;border-radius:12px;padding:9px 14px;cursor:pointer}.battle-drop-item{display:flex;justify-content:space-between;gap:12px;padding:11px 4px;border-bottom:1px solid #f1e6e9}.battle-drop-item>div{display:flex;flex-direction:column;gap:3px}.battle-drop-item small{color:#947c8b}.battle-drop-item strong{white-space:nowrap}.battle-drop-done{display:block;margin:15px 0 0 auto}.battle-drop-note{font-size:12px;line-height:1.5}
+
+/* 3.3.1 targeted navigation alignment fix. Keep original dimensions and artwork. */
+#ui.gacha-screen .community-options .nav-button,
+#ui.gacha-screen .market-options .nav-button,
+#ui.gacha-screen .myroom-options .nav-button,
+#ui .gacha-screen .community-options .nav-button,
+#ui .gacha-screen .market-options .nav-button,
+#ui .gacha-screen .myroom-options .nav-button{
+  justify-content:flex-start!important;
+  text-align:left!important;
+  flex-direction:row!important;
+  padding-left:7px!important;
+  padding-right:3px!important;
+  gap:4px!important;
+}
+#ui.gacha-screen .community-options .chiikawa-tab-icon,
+#ui.gacha-screen .market-options .chiikawa-tab-icon,
+#ui.gacha-screen .myroom-options .chiikawa-tab-icon,
+#ui .gacha-screen .community-options .chiikawa-tab-icon,
+#ui .gacha-screen .market-options .chiikawa-tab-icon,
+#ui .gacha-screen .myroom-options .chiikawa-tab-icon{
+  flex-shrink:0!important;
+  order:-1!important;
+}
+
+/* 3.4 Plaza: larger vertical play area, overlay joystick, designated shop slots */
+#ui [data-screen="plaza"] .plaza-card{height:min(96dvh,1040px)!important;max-height:96dvh!important;min-height:min(720px,90dvh);display:flex;flex-direction:column;overflow:hidden!important;}
+#ui [data-screen="plaza"] .plaza-map{position:relative!important;flex:1 1 auto!important;min-height:440px!important;max-height:none!important;overflow:hidden!important;isolation:isolate;}
+#ui [data-screen="plaza"] .plaza-world{height:100%!important;}
+#ui [data-screen="plaza"] .plaza-actions{flex:0 0 auto!important;}
+#ui [data-screen="plaza"] .plaza-actions button[data-action="plaza-emote"]{display:none!important;}
+#ui [data-screen="plaza"] .plaza-mobile-controls{position:absolute!important;left:14px!important;bottom:14px!important;z-index:22!important;display:none!important;width:86px;height:86px;pointer-events:none;}
+#ui [data-screen="plaza"] .plaza-mobile-controls .plaza-joystick{display:block!important;position:relative!important;width:86px!important;height:86px!important;opacity:.55!important;background:rgba(255,255,255,.38)!important;backdrop-filter:blur(2px);pointer-events:auto;touch-action:none;}
+#ui [data-screen="plaza"] .plaza-shop-zones{position:absolute;inset:0;z-index:2;pointer-events:none;}
+#ui [data-screen="plaza"] .plaza-shop-zone{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;width:70px;height:32px;border:2px dashed rgba(137,99,65,.6);border-radius:10px;background:rgba(255,247,223,.65);color:#715a4a;font-size:10px;font-weight:700;box-sizing:border-box;}
+#ui [data-screen="plaza"] .plaza-shop-sign{z-index:9!important;}
+@media(pointer:coarse){#ui [data-screen="plaza"] .plaza-mobile-controls{display:block!important;}}
+@media(max-width:600px){#ui [data-screen="plaza"] .plaza-card{height:96dvh!important;min-height:0!important;}#ui [data-screen="plaza"] .plaza-map{min-height:340px!important;}#ui [data-screen="plaza"] .plaza-shop-zone{width:53px;height:27px;font-size:9px;}}
+
+/* 3.5 narrow-scope market stall corrections */
+#ui [data-screen="plaza"] .plaza-shop-sign{width:90px!important;max-width:90px!important;min-height:88px!important;padding:4px!important;transform:translate(-50%,-82%)!important;box-shadow:0 3px 0 #cfa885,0 4px 8px #4a332422!important;}
+#ui [data-screen="plaza"] .plaza-stall-art{width:48px!important;height:43px!important;}
+#ui [data-screen="plaza"] .plaza-stall-art>img{width:43px!important;height:43px!important;}
+#ui [data-screen="plaza"] .plaza-stall-art>img.plaza-stall-pet{width:19px!important;height:19px!important;}
+#ui [data-screen="plaza"] .plaza-stall-title{font-size:10px!important;}
+#ui [data-screen="plaza"] .plaza-stall-hint{font-size:9px!important;}
+
+/* 3.6 side-view platform plaza */
+#ui [data-screen="plaza"] .plaza-map{position:relative!important;overflow:hidden!important;min-height:440px!important;isolation:isolate}
+#ui [data-screen="plaza"] .plaza-world{width:210%!important;height:185%!important;position:absolute!important;left:0!important;top:0!important;transform-origin:top left!important;background:linear-gradient(#bfe5fc 0%,#f7f3ff 65%,#d5edc4 100%)!important;background-image:linear-gradient(#bfe5fc 0%,#f7f3ff 65%,#d5edc4 100%)!important}
+#ui [data-screen="plaza"] .plaza-platform{position:absolute;left:0;width:100%;height:13px;border-top:6px solid #78b778;border-bottom:5px solid #9b856c;background:#c3a78b;box-shadow:0 6px 0 #b1a08d}
+#ui [data-screen="plaza"] .plaza-ladder{position:absolute;width:32px;transform:translateX(-50%);background:repeating-linear-gradient(to bottom,transparent 0 14px,#c28a53 14px 20px);border-left:6px solid #aa784a;border-right:6px solid #aa784a;box-sizing:border-box;z-index:1}
+#ui [data-screen="plaza"] .plaza-platform-shop{position:absolute;transform:translate(-50%,-120%);background:#fff5dfeb;border:2px dashed #caa576;border-radius:9px;padding:3px 6px;font-size:11px;color:#785b45;z-index:2}
+#ui [data-screen="plaza"] .plaza-player{transform:translate(-50%,-100%)!important;z-index:4}
+#ui [data-screen="plaza"] .plaza-player.is-airborne{filter:drop-shadow(0 5px 3px #0002)}
+#ui [data-screen="plaza"] .plaza-shop-sign{transform:translate(-50%,-110%)!important;z-index:5}
+#ui [data-screen="plaza"] .plaza-mobile-controls{position:absolute!important;inset:auto 12px 14px 12px!important;display:flex!important;justify-content:space-between!important;align-items:end!important;z-index:12!important;pointer-events:none!important;background:none!important}
+#ui [data-screen="plaza"] .plaza-mobile-controls .plaza-joystick{pointer-events:auto!important;opacity:.48!important}
+#ui [data-screen="plaza"] .plaza-jump{pointer-events:auto;border-radius:50%;width:68px;height:68px;background:#fff9e9c9;border:2px solid #cda9a4;color:#76575c;font-weight:800;touch-action:none}
+@media(pointer:fine){#ui [data-screen="plaza"] .plaza-mobile-controls{display:none!important}}
+@media(max-width:600px){#ui [data-screen="plaza"] .plaza-map{min-height:380px!important}}
+
+/* 3.7 user-supplied background and compact side-view market */
+#ui [data-screen="plaza"] .plaza-world{
+ width:160%!important;height:145%!important;
+ background:#ccecff url('/assets/plaza/plaza_user_background.png') center center / 100% 100% no-repeat!important;
+ background-image:url('/assets/plaza/plaza_user_background.png')!important;
+}
+#ui [data-screen="plaza"] .plaza-shop-spirit{
+ position:absolute;transform:translate(-50%,-100%);z-index:7;
+ width:56px;height:65px;pointer-events:none;display:block;
+}
+#ui [data-screen="plaza"] .plaza-shop-spirit>img{
+ display:block;width:56px;height:65px;object-fit:contain;
+ filter:drop-shadow(0 2px 3px #6a5a4a55);
+}
+#ui [data-screen="plaza"] .plaza-shop-spirit>img.plaza-shop-spirit-pet{
+ position:absolute;bottom:0;right:-10px;width:23px;height:26px;
+}
+#ui [data-screen="plaza"] .plaza-shop-sign{
+ transform:translate(-50%,-185%)!important;min-height:0!important;
+ width:108px!important;max-width:108px!important;padding:5px 6px!important;
+ gap:2px!important;z-index:8!important;white-space:normal!important;
+}
+#ui [data-screen="plaza"] .plaza-stall-title{font-size:11px!important}
+#ui [data-screen="plaza"] .plaza-stall-hint{font-size:9px!important}
+
+
+/* 3.8: larger visible shop slots and non-overlapping shop owner portraits */
+#ui [data-screen="plaza"] .plaza-platform-shop{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  box-sizing:border-box!important;width:142px!important;min-height:48px!important;
+  padding:8px 12px!important;
+  border:3px solid #b98055!important;border-radius:14px!important;
+  background:linear-gradient(180deg,#fff7dc 0%,#ffdfad 100%)!important;
+  color:#6b4539!important;font-size:15px!important;font-weight:900!important;
+  letter-spacing:.2px!important;line-height:1.2!important;
+  box-shadow:0 4px 0 #c59464,0 7px 12px #513e3029!important;
+  transform:translate(-50%,-105%)!important;
+  z-index:2!important;pointer-events:none!important;
+}
+/* The base avatar was 64.4px. Increase it to 150% (96.6px). */
+#ui [data-screen="plaza"] .plaza-player{
+  width:96.6px!important;height:96.6px!important;
+  overflow:visible!important;
+}
+#ui [data-screen="plaza"] .plaza-player>img:not(.plaza-pet){
+  width:100%!important;height:100%!important;object-fit:contain!important;
+}
+#ui [data-screen="plaza"] .plaza-player img.plaza-pet{
+  width:40%!important;height:40%!important;
+  left:68%!important;top:62%!important;object-fit:contain!important;
+}
+/* Shop spirit scales by the same 150%, with overflow visible for pets. */
+#ui [data-screen="plaza"] .plaza-shop-spirit{
+  width:84px!important;height:97.5px!important;
+  overflow:visible!important;transform:translate(-50%,-100%)!important;
+  z-index:7!important;
+}
+#ui [data-screen="plaza"] .plaza-shop-spirit>img:not(.plaza-shop-spirit-pet){
+  width:84px!important;height:97.5px!important;
+  max-width:none!important;object-fit:contain!important;
+}
+#ui [data-screen="plaza"] .plaza-shop-spirit>img.plaza-shop-spirit-pet{
+  width:34.5px!important;height:39px!important;
+  right:-15px!important;bottom:0!important;
+}
+/* Place the shop title fully above the owner's portrait, not over the face. */
+#ui [data-screen="plaza"] .plaza-shop-sign{
+  transform:translate(-50%,-100%)!important;
+  margin-top:-99px!important;
+  min-height:0!important;
+  width:130px!important;max-width:130px!important;
+  padding:7px 8px!important;
+  z-index:8!important;
+  overflow:visible!important;
+  box-sizing:border-box!important;
+}
+#ui [data-screen="plaza"] .plaza-stall-title{
+  font-size:12px!important;line-height:1.35!important;
+  overflow-wrap:anywhere!important;
+}
+#ui [data-screen="plaza"] .plaza-stall-hint{font-size:10px!important;}
+@media(max-width:600px){
+  #ui [data-screen="plaza"] .plaza-player{width:96.6px!important;height:96.6px!important;}
+}
+
+/* 3.9: user-supplied plaza artwork, softened without fading avatars or controls */
+#ui [data-screen="plaza"] .plaza-world {
+ background-color:#f8f5f0!important;
+ background-image:linear-gradient(rgba(255,255,255,.16),rgba(255,255,255,.16)),url('/assets/plaza/plaza_user_background.png')!important;
+ background-position:center center!important;
+ background-size:100% 100%!important;
+ background-repeat:no-repeat!important;
+}
+
+/* 4.0: remove the supplied plaza photo, retain a simple clean background */
+#ui [data-screen="plaza"] .plaza-world{
+ background:#d9eef8!important;
+ background-image:none!important;
+}
+/* Large, quiet square dashed markers. Hide occupied slots explicitly. */
+#ui [data-screen="plaza"] .plaza-platform-shop{
+ box-sizing:border-box!important;
+ width:108px!important;height:108px!important;min-height:108px!important;
+ padding:8px!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ border:2px dashed #b8a69b!important;
+ border-radius:12px!important;
+ background:rgba(255,249,236,.33)!important;
+ color:#806f66!important;font-size:12px!important;font-weight:700!important;
+ box-shadow:none!important;
+ transform:translate(-50%,-100%)!important;
+ pointer-events:none!important;
+}
+#ui [data-screen="plaza"] .plaza-platform-shop[hidden]{display:none!important;}
+
+/* 4.3: shop management only, tidy registration cards; plaza-only scope */
+#ui [data-screen="plaza"] .plaza-shop-panel{border-radius:18px!important;overflow:auto!important;box-shadow:0 12px 32px #493d4424!important}
+#ui [data-screen="plaza"] .plaza-market-status,#ui [data-screen="plaza"] .plaza-market-section{border-radius:14px!important}
+#ui [data-screen="plaza"] .plaza-market-register{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:9px!important;padding:12px!important;margin:8px 0!important;border:1px solid #e6d8d6!important;border-radius:13px!important;background:#fffdfb!important}
+#ui [data-screen="plaza"] .plaza-market-register>span{flex:1 1 135px!important;min-width:125px!important;display:flex!important;flex-direction:column!important;gap:3px!important}
+#ui [data-screen="plaza"] .plaza-market-register>span small{font-size:11px!important;color:#967b82!important}
+#ui [data-screen="plaza"] .plaza-market-register>input{width:110px!important;min-width:90px!important;max-width:140px!important;box-sizing:border-box!important}
+#ui [data-screen="plaza"] .plaza-market-register>button{white-space:nowrap!important}
+#ui [data-screen="plaza"] .plaza-market-item{border-radius:13px!important;overflow:hidden!important}
+@media(max-width:540px){#ui [data-screen="plaza"] .plaza-market-register>input{flex:1 1 92px!important;width:92px!important}}
+
+/* 4.4 community open state and compact listing cancellation */
+.gacha-screen .nav-community[aria-expanded="true"] .menu-toggle-arrow { transform:scaleX(-1) !important; }
+#ui .plaza-market-cancel-list { display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end;max-width:55%; }
+#ui .plaza-market-cancel-list button {border:1px solid #d8c1b3;background:#fff9f4;color:#77534a;border-radius:8px;padding:5px 8px;font-size:11px;font-weight:700;cursor:pointer;}
+#ui .plaza-market-myitem span small {display:block;font-size:11px;color:#806d65;margin-top:3px;}
+
+/* 4.5: taller white owner shop label; leave avatars, pets and stall positioning unchanged. */
+#ui [data-screen="plaza"] .plaza-shop-sign{
+  background:#ffffff!important;
+  background-image:none!important;
+  min-height:66px!important;
+  height:auto!important;
+  padding:11px 8px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:3px!important;
+  border:2px solid #e1bd91!important;
+  border-radius:13px!important;
+  box-shadow:0 3px 0 #cfa885,0 5px 9px #4a332422!important;
+}
+#ui [data-screen="plaza"] .plaza-shop-sign .plaza-stall-title,
+#ui [data-screen="plaza"] .plaza-shop-sign .plaza-stall-hint{
+  text-align:center!important;
+}
+
+/* 4.9: keep plaza world scale consistent between desktop and mobile.
+   The camera still follows the player; mobile shows a smaller viewport into the same-size world. */
+#ui [data-screen="plaza"] .plaza-world {
+  width:max(160%, 1200px)!important;
+  height:max(145%, 650px)!important;
+}
+#ui [data-screen="plaza"] .plaza-map {
+  min-height:440px!important;
+}
+#ui .battle-drop-overlay:not([hidden]) .battle-drop-close {
+  position:relative!important;
+  z-index:10!important;
+  pointer-events:auto!important;
+  touch-action:manipulation!important;
+}
+#ui .battle-drop-done { display:none!important; }
+
+/* 5.0: mobile joystick beside left edge of chat, shop management at far right */
+#ui [data-screen="plaza"] .plaza-jump{display:none!important}
+#ui [data-screen="plaza"] .plaza-actions{display:flex!important;justify-content:flex-end!important;align-items:center!important;width:100%!important;gap:8px!important}
+#ui [data-screen="plaza"] .plaza-actions [data-action="plaza-shop"]{margin-left:auto!important;flex:0 0 auto!important}
+#ui [data-screen="plaza"] .plaza-chat-row{display:flex!important;align-items:stretch!important;gap:8px!important;min-width:0!important;width:100%!important}
+#ui [data-screen="plaza"] .plaza-chat-row .plaza-chat{flex:1 1 auto!important;width:auto!important;min-width:0!important;height:auto!important;max-height:100%!important}
+#ui [data-screen="plaza"] .plaza-chat-row .plaza-mobile-controls{position:relative!important;inset:auto!important;left:auto!important;bottom:auto!important;right:auto!important;top:auto!important;flex:0 0 82px!important;width:82px!important;height:82px!important;min-height:0!important;padding:0!important;display:none!important;pointer-events:auto!important;align-items:center!important;justify-content:center!important}
+#ui [data-screen="plaza"] .plaza-chat-row .plaza-joystick{width:76px!important;height:76px!important;opacity:.55!important;touch-action:none!important}
+@media(pointer:coarse){#ui [data-screen="plaza"] .plaza-chat-row .plaza-mobile-controls{display:flex!important}}
+@media(max-width:600px){#ui [data-screen="plaza"] .plaza-chat-row .plaza-chat{flex-basis:auto!important;height:82px!important}#ui [data-screen="plaza"] .plaza-actions{justify-content:flex-end!important}}
+
+/* 5.1: fixed shop button inside plaza viewport, not in chat area */
+#ui [data-screen="plaza"] .plaza-map > .plaza-actions {
+  position:absolute!important;bottom:12px!important;right:12px!important;left:auto!important;
+  width:auto!important;z-index:20!important;display:flex!important;pointer-events:auto!important;
+  margin:0!important;padding:0!important;
+}
+#ui [data-screen="plaza"] .plaza-map > .plaza-actions [data-action="plaza-shop"] {
+  margin:0!important;white-space:nowrap!important;box-shadow:0 2px 8px #0002!important;
+}
+/* Reserve a full-height chat strip so chat content is never cropped by the map. */
+#ui [data-screen="plaza"] .plaza-chat-row {
+  flex:0 0 92px!important;height:92px!important;min-height:92px!important;
+  overflow:visible!important;box-sizing:border-box!important;align-items:stretch!important;
+}
+#ui [data-screen="plaza"] .plaza-chat-row .plaza-chat {
+  flex:1 1 0!important;height:92px!important;min-height:0!important;max-height:none!important;
+  overflow-y:auto!important;overflow-x:hidden!important;box-sizing:border-box!important;
+}
+#ui [data-screen="plaza"] .plaza-chat-row .plaza-mobile-controls {
+  flex:0 0 82px!important;min-width:82px!important;max-width:82px!important;
+  height:82px!important;align-self:center!important;
+}
+@media(max-width:600px) {
+  #ui [data-screen="plaza"] .plaza-map {min-height:170px!important;flex-shrink:1!important;}
+  #ui [data-screen="plaza"] .plaza-chat-row {flex:0 0 96px!important;height:96px!important;min-height:96px!important;}
+  #ui [data-screen="plaza"] .plaza-chat-row .plaza-chat {height:96px!important;}
+  #ui [data-screen="plaza"] .plaza-map > .plaza-actions {bottom:8px!important;right:8px!important;}
+}
+
+/* 5.3: diamond balance beside the plaza heading */
+#ui [data-screen="plaza"] .plaza-head {display:flex;align-items:center;flex-wrap:wrap;column-gap:10px;row-gap:5px}
+#ui [data-screen="plaza"] .plaza-diamond-balance {display:inline-flex;align-items:center;border:1px solid #dfcbb0;border-radius:999px;background:#fffaf0;color:#74513e;padding:4px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+
+/* 5.4: existing diamond artwork in the plaza balance */
+#ui [data-screen="plaza"] .plaza-diamond-balance{gap:5px}
+#ui [data-screen="plaza"] .plaza-diamond-icon{display:block;width:17px;height:17px;object-fit:contain;flex:none}
+
+/* 5.10: purchase errors are shown above all game panels on mobile and desktop */
+body > .plaza-game-notice.plaza-global-notice{position:fixed!important;top:max(16px,env(safe-area-inset-top,0px) + 12px)!important;bottom:auto!important;left:50%!important;z-index:2147483000!important;transform:translate(-50%,-12px)!important;opacity:0;pointer-events:none;box-sizing:border-box;max-width:min(440px,calc(100vw - 24px));width:max-content;padding:12px 18px;background:#fff9e9;border:1px solid #d7bc95;border-radius:13px;box-shadow:0 8px 28px #44342340;color:#57402c;font-size:13px;font-weight:700;text-align:center;transition:opacity .18s,transform .18s}
+body > .plaza-game-notice.plaza-global-notice.is-visible{opacity:1!important;transform:translate(-50%,0)!important}
+
+/* 5.11: the main market uses gachaUi's toast, not plaza's notice. */
+body > .market-global-shortage-notice {
+  position:fixed!important;
+  top:max(14px,env(safe-area-inset-top,0px) + 10px)!important;
+  left:50%!important;
+  bottom:auto!important;
+  transform:translate(-50%,-10px)!important;
+  z-index:2147483000!important;
+  opacity:0;
+  pointer-events:none;
+  width:max-content;
+  max-width:calc(100vw - 24px);
+  box-sizing:border-box;
+  padding:12px 18px;
+  border:1px solid #d7bc95;
+  border-radius:13px;
+  background:#fff9e9;
+  box-shadow:0 8px 28px #44342340;
+  color:#57402c;
+  font-size:13px;
+  font-weight:700;
+  text-align:center;
+  transition:opacity .18s,transform .18s;
+}
+body > .market-global-shortage-notice.is-visible {
+  opacity:1!important;
+  transform:translate(-50%,0)!important;
+}
+
+/* 5.12: same 2px solid stroke on all five top-right menu tabs. */
+#ui .gacha-screen > .collection-peek .reward-chip,
+#ui .gacha-screen > .top-rewards .reward-chip {
+  border-style:solid!important;
+  border-width:2px!important;
+  box-sizing:border-box!important;
+  background-clip:padding-box!important;
+}
+
+/* 5.13: unify visible border thickness, including shadows, on all five right-side tabs. */
+#ui .gacha-screen > .collection-peek > button.reward-chip,
+#ui .gacha-screen > .top-rewards > button.reward-chip {
+  border-width:2px!important;
+  border-style:solid!important;
+  box-shadow:none!important;
+  outline:0!important;
+  box-sizing:border-box!important;
+  background-clip:padding-box!important;
+}
+#ui .gacha-screen > .collection-peek > button.reward-chip::before,
+#ui .gacha-screen > .top-rewards > button.reward-chip::before {
+  box-shadow:none!important;
+}
+/* Unified player marketplace (same layout on desktop and mobile). */
+.trade-modal{position:fixed;inset:0;z-index:1100;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:12px;box-sizing:border-box}.trade-modal[hidden]{display:none!important}.trade-card{width:min(760px,100%);max-height:92dvh;display:flex;flex-direction:column;background:#fffaf0;color:#3c3028;border:3px solid #6f5741;border-radius:15px;overflow:hidden;box-sizing:border-box}.trade-card>header{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;background:#eadbc3}.trade-card h2{margin:0;font-size:19px}.trade-card button{cursor:pointer;border:1px solid #aa9276;background:#f8e9d1;color:#382c22;border-radius:8px;padding:8px 12px;font-weight:700}.trade-card button.active{background:#73523d;color:white}.trade-content{overflow:auto;padding:14px;min-height:0}.trade-top,.trade-tabs,.trade-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}.trade-top{justify-content:space-between}.trade-controls input{flex:1;min-width:150px}.trade-card input,.trade-card select{border:1px solid #c7b49d;border-radius:7px;padding:8px;box-sizing:border-box;background:white;color:#302820}.trade-item{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 8px;border-bottom:1px solid #dfd2bf}.trade-item>div:first-child{flex:1;min-width:130px}.trade-item small{display:block;color:#786b5d;font-size:12px;margin-top:3px}.trade-item input[type=number]{width:85px}.trade-note{color:#786b5d;font-size:13px;line-height:1.6}@media(max-width:600px){.trade-card{max-height:95dvh}.trade-item{gap:7px}.trade-item>div:first-child{min-width:110px}.trade-card button{padding:7px 9px}}
+
+/* Trade market: #ui disables pointer events for the lobby overlay. Re-enable on the interactive market dialog. */
+#ui .trade-modal:not([hidden]), #ui .trade-modal:not([hidden]) .trade-card, #ui .trade-modal:not([hidden]) .trade-content { pointer-events:auto !important; }
+#ui .trade-modal:not([hidden]) button, #ui .trade-modal:not([hidden]) input, #ui .trade-modal:not([hidden]) select { pointer-events:auto !important; }
+
+
+/* Trade market: item thumbnails and native-dialog replacement */
+.trade-product{display:inline-flex;align-items:center;gap:7px;min-width:0}
+.trade-product-icon{width:32px;height:32px;object-fit:contain;flex:none;border-radius:6px}
+.trade-game-dialog{position:absolute;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:rgba(28,18,12,.52);padding:14px;pointer-events:auto!important}
+.trade-game-dialog-panel{width:min(100%,340px);padding:18px;border:2px solid #9d7755;border-radius:14px;background:#f4e5cf;color:#392a1e;box-shadow:0 8px 28px rgba(0,0,0,.24);text-align:center;pointer-events:auto!important}
+.trade-game-dialog-title{font-weight:800;font-size:17px;margin-bottom:12px}
+.trade-game-dialog-message{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.55;margin:0 0 18px}
+.trade-game-dialog-buttons{display:flex;gap:8px;justify-content:center}
+.trade-game-dialog-buttons button{border:1px solid #ad8a66;background:#fff1dc;color:#3a2a1e;border-radius:8px;padding:9px 18px;font-weight:700;cursor:pointer;pointer-events:auto!important}
+.trade-game-dialog-buttons [data-dialog-yes]{background:#78533c;color:#fff}
+
+/* Trade market: pet box rarity border, existing image only */
+.trade-product-icon.trade-box-normal{border:2px solid #b8aa95!important;box-sizing:border-box;border-radius:7px}
+.trade-product-icon.trade-box-rare{border:2px solid #3888e8!important;box-sizing:border-box;border-radius:7px}
+.trade-product-icon.trade-box-epic{border:2px solid #e04848!important;box-sizing:border-box;border-radius:7px}
+.trade-product-icon.trade-box-unique{border:2px solid #9a4fe0!important;box-sizing:border-box;border-radius:7px}
+
+/* PvP Arena — shared desktop/mobile layout */
+.pvp-screen{background:linear-gradient(155deg,#fff1f6,#edf3ff)!important;color:#5a4059}
+.pvp-main{width:min(760px,96%);margin:0 auto;padding:12px 4px 30px;display:grid;gap:12px}
+.pvp-top,.pvp-section{background:#fffdfd;border:1px solid #f0dce9;border-radius:17px;padding:14px;box-shadow:0 4px 14px #68456a12}
+.pvp-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.pvp-top>strong{color:#d16e9f;letter-spacing:1px}.pvp-section h3{font-size:15px;margin:0 0 10px;color:#785477}
+.pvp-team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:10px}.pvp-team-slot{min-height:60px;border:2px dashed #e6bdd5;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;padding:4px;background:#fff4fa;overflow-wrap:anywhere}
+.pvp-characters{max-height:175px;overflow-y:auto;display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.pvp-char,.pvp-opponent button,.pvp-primary{border:1px solid #e9bdd6;background:#fff3f9;border-radius:10px;padding:8px 10px;font-size:12px;color:#754d70;cursor:pointer}.pvp-char.selected,.pvp-primary{background:#d980ad;color:white;border-color:#d980ad}.pvp-opponent,.pvp-rank{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 4px;border-bottom:1px solid #f4e9f1;font-size:12px}.pvp-opponent button{background:#d980ad;color:white}.pvp-opponent button:disabled{opacity:.45;cursor:not-allowed}.pvp-rank span{flex:1}.pvp-rank strong{white-space:nowrap}.pvp-rules{font-size:11px;line-height:1.8;color:#765a70;text-align:center;padding:4px 8px}.pvp-health{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pvp-health>div{display:grid;gap:4px;font-size:12px}.pvp-hp-track{height:14px;border-radius:20px;background:#eee;overflow:hidden}.pvp-hp-track>div{height:100%;width:100%;transition:width .12s}.pvp-hp-self{background:#6bd6ad}.pvp-hp-enemy{background:#ee879c}.pvp-combat-log{min-height:42px;padding:10px;background:#fff2f9;border-radius:10px;font-size:12px;margin:10px 0}.pvp-timer{float:right;color:#e07aa5}
+
+/* PvP arena refresh: same layout on desktop and mobile */
+.pvp-screen .pvp-main{width:min(850px,96%)}
+.pvp-screen .pvp-section{border-radius:18px;border:1px solid #e9d8e7;box-shadow:0 6px 18px #60446712}
+.pvp-screen .pvp-team{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.pvp-screen .pvp-team-slot{min-height:112px;display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;background:#fff7fb;border:1px dashed #d9a9c4;border-radius:12px;padding:6px;overflow:hidden}
+.pvp-screen .pvp-team-slot.filled{background:#fff;border-style:solid}
+.pvp-screen .pvp-team-slot img{width:100%;height:72px;object-fit:contain;min-width:0}
+.pvp-screen .pvp-team-slot span{font-size:10px;font-weight:700;line-height:1.25;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pvp-screen .pvp-empty{font-size:22px!important;color:#d0b4c6}.pvp-screen .pvp-empty small{display:block;font-size:10px}
+.pvp-screen .pvp-characters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:145px;max-height:300px;overflow-y:auto;gap:8px;padding:3px;margin-bottom:12px;align-content:start}
+.pvp-screen .pvp-char{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;padding:6px 4px;background:#fff;border:1px solid #e8d8e4;border-radius:12px;color:#654d62}
+.pvp-screen .pvp-char img{width:100%;height:90px;object-fit:contain;flex-shrink:1;min-height:0}
+.pvp-screen .pvp-char b{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.pvp-screen .pvp-char small{font-size:9px;color:#967d8e;white-space:nowrap}
+.pvp-screen .pvp-char.selected{background:#fce6f1;border:2px solid #d16e9f;color:#70405f}
+.pvp-screen .pvp-char em{position:absolute;top:4px;right:3px;background:#c56c9c;color:white;border-radius:7px;font-size:9px;padding:2px 4px;font-style:normal}
+.pvp-screen .pvp-battle:not([hidden]){position:fixed;inset:0;z-index:10010;overflow-y:auto;margin:0!important;padding:clamp(10px,2vw,24px);border:0;border-radius:0;background:linear-gradient(180deg,#f3e9f6 0%,#fff8f5 45%,#efe2e5 100%);display:flex;flex-direction:column;gap:14px}
+.pvp-screen .pvp-battle-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.pvp-screen .pvp-battle-head h3{margin:0;text-align:center;font-size:clamp(14px,2vw,22px)}
+.pvp-screen .pvp-speed,.pvp-screen .pvp-exit{border:1px solid #d9b7ce;border-radius:12px;padding:10px 14px;background:white;color:#805273;font-weight:800;cursor:pointer}
+.pvp-screen .pvp-battle .pvp-health{width:min(900px,100%);margin:0 auto;gap:20px}
+.pvp-screen .pvp-battle-characters{width:min(1000px,100%);margin:auto;min-height:280px;display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);align-items:center;gap:8px;padding:14px;border:1px solid #ebd2de;border-radius:20px;background:linear-gradient(180deg,#eee0e7 0%,#fff9ee 65%,#d7c3ae 66%,#d9c3ad 100%)}
+.pvp-screen .pvp-fighters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end}
+.pvp-screen .pvp-fighters-self .pvp-fighter:nth-child(4){grid-column:1}.pvp-screen .pvp-fighters-enemy .pvp-fighter:nth-child(4){grid-column:1}
+.pvp-screen .pvp-fighter{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:end;min-width:0;min-height:100px;border-bottom:2px solid #d6b8b1}
+.pvp-screen .pvp-fighter img{width:100%;height:clamp(60px,13vh,130px);object-fit:contain;filter:drop-shadow(0 4px 3px #674b4a35)}
+.pvp-screen .pvp-fighters-enemy .pvp-fighter img{transform:scaleX(-1)}
+.pvp-screen .pvp-fighter span{font-size:10px;font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pvp-screen .pvp-versus{text-align:center;font-size:clamp(24px,5vw,46px);font-weight:1000;font-style:italic;color:#ce769b;text-shadow:2px 3px #fff}
+.pvp-screen .pvp-fighter.pvp-attacking{animation:pvp-attack .3s ease}.pvp-screen .pvp-fighter.pvp-damaged{animation:pvp-damage .32s ease}
+.pvp-screen .pvp-hit-number{position:absolute;top:4px;color:#e44c64;font-size:15px;font-weight:900;opacity:0;pointer-events:none}.pvp-screen .pvp-hit-number.pvp-float{animation:pvp-float .75s ease-out}
+@keyframes pvp-attack{50%{translate:18px 0}}@keyframes pvp-damage{50%{filter:brightness(1.3) sepia(.5);translate:-7px 0}}@keyframes pvp-float{0%{opacity:1;translate:0 0}100%{opacity:0;translate:0 -35px}}
+.pvp-screen .pvp-battle .pvp-combat-log{width:min(900px,100%);margin:0 auto;min-height:55px;text-align:center}
+.pvp-screen .pvp-battle>.pvp-primary{align-self:center}
+@media(max-width:550px){.pvp-screen .pvp-characters{grid-auto-rows:116px;max-height:244px;gap:4px}.pvp-screen .pvp-char img{height:67px}.pvp-screen .pvp-char small{font-size:8px}.pvp-screen .pvp-team-slot{min-height:84px;padding:3px}.pvp-screen .pvp-team-slot img{height:55px}.pvp-screen .pvp-battle-characters{grid-template-columns:minmax(0,1fr) 35px minmax(0,1fr);gap:3px;padding:7px;min-height:250px}.pvp-screen .pvp-fighters{gap:4px}.pvp-screen .pvp-fighter{min-height:85px}.pvp-screen .pvp-fighter img{height:72px}.pvp-screen .pvp-fighter span{font-size:8px}.pvp-screen .pvp-battle-head{gap:4px}.pvp-screen .pvp-speed,.pvp-screen .pvp-exit{padding:7px;font-size:11px}}
+
+/* PvP team strength and challenge cards: shared desktop/mobile layout */
+.pvp-screen .pvp-power-summary{background:#fff8fc;border:1px solid #ecd5e2;border-radius:14px;padding:12px;margin:9px 0 12px;font-family:inherit;color:#704d67}
+.pvp-screen .pvp-power-total{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:800}
+.pvp-screen .pvp-power-total strong{font-size:19px;color:#b55288;font-variant-numeric:tabular-nums}
+.pvp-screen .pvp-power-breakdown{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px;margin-top:11px;font-size:11px;font-weight:700}
+.pvp-screen .pvp-power-breakdown span{background:#fff;border-radius:7px;padding:6px 7px}
+.pvp-screen .pvp-power-hint{display:block;margin-top:6px;font-size:10px;line-height:1.6}
+.pvp-screen .pvp-opponents,.pvp-screen .pvp-opponent,.pvp-screen .pvp-opponent *{font-family:inherit}
+.pvp-screen .pvp-opponent{padding:11px 9px;background:#fff9fc;border:1px solid #f0e0e9;border-radius:11px;margin:7px 0;font-size:13px}
+.pvp-screen .pvp-opponent span{display:flex;flex-direction:column;gap:5px;min-width:0}
+.pvp-screen .pvp-opponent small{font-size:11px;font-weight:700;color:#986f89}
+.pvp-screen .pvp-opponent button{flex-shrink:0;font-weight:800}
+
+/* PvP header spacing and locked battle results */
+.pvp-screen .weed-header{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;min-height:58px;padding:10px 12px;box-sizing:border-box}
+.pvp-screen .weed-header .weed-back{position:static;transform:none;white-space:nowrap;max-width:100%}
+.pvp-screen .weed-header>b{position:static;transform:none;min-width:0;text-align:center;white-space:nowrap;font-size:clamp(14px,3.4vw,19px)}
+.pvp-screen .weed-header>small{position:static;transform:none;white-space:nowrap;font-size:clamp(9px,2.1vw,12px)}
+.pvp-screen .pvp-main{padding-top:18px!important;margin-top:10px!important}
+.pvp-screen .pvp-top{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:start}
+.pvp-screen .pvp-top>strong,.pvp-screen .pvp-summary{position:static!important;transform:none!important;white-space:normal;line-height:1.5}
+.pvp-screen .pvp-battle-label{font-weight:800;color:#855a78}
+.pvp-screen .pvp-result-overlay:not([hidden]){position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:18px;background:#261e32b8;backdrop-filter:blur(5px)}
+.pvp-screen .pvp-battle{isolation:isolate}
+.pvp-screen .pvp-result-card{width:min(440px,100%);border-radius:25px;background:linear-gradient(160deg,#fffaf6,#fff1fa);padding:32px 20px;text-align:center;border:3px solid #e6b9d1;box-shadow:0 20px 60px #28192b66;animation:pvp-result-enter .5s cubic-bezier(.2,1.3,.3,1) both;font-family:inherit}
+.pvp-screen .pvp-result-emblem{font-size:clamp(30px,7vw,58px);font-weight:1000;letter-spacing:.1em;color:#d69b40;text-shadow:0 3px #fff}
+.pvp-screen .pvp-result-title{font-size:clamp(32px,7vw,54px);font-weight:1000;color:#c06d9d;margin:8px 0 12px}
+.pvp-screen .pvp-result-loss .pvp-result-emblem,.pvp-screen .pvp-result-loss .pvp-result-title{color:#7f849b}
+.pvp-screen .pvp-result-score{font-size:21px;font-weight:900;color:#825779}
+.pvp-screen .pvp-result-hp{font-size:12px;line-height:1.6;color:#917b8b;margin:12px 0 22px}
+.pvp-screen .pvp-result-card .pvp-primary{font-size:15px;padding:12px 24px}
+@keyframes pvp-result-enter{from{opacity:0;transform:translateY(24px) scale(.8)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:520px){.pvp-screen .weed-header{grid-template-columns:auto 1fr;row-gap:4px}.pvp-screen .weed-header>small{grid-column:2;text-align:center}.pvp-screen .pvp-main{padding-top:22px!important}}
+
+/* PvP remaining daily challenges: shared notification position and styling. */
+#ui button[data-action] > .pvp-daily-dot:not([hidden]){position:absolute!important;top:3px!important;right:3px!important;left:auto!important;bottom:auto!important;width:9px!important;height:9px!important;min-width:9px!important;min-height:9px!important;border-radius:50%!important;border:1.5px solid #fff!important;background:#ee384b!important;box-shadow:0 0 0 1px rgba(175,25,45,.14)!important;z-index:15!important;pointer-events:none!important}
+#ui button[data-action]:has(> .geongi-first-menu-dot:not([hidden])) > .pvp-daily-dot:not([hidden]){display:none!important}
+#ui button[data-action] > :is(.geongi-keyring-dot,.wild-weed-alert-dot):not([hidden]) ~ .pvp-daily-dot:not([hidden]){display:none!important}
+
+/* PvP weekly rewards: compact header entry and in-game modal */
+.pvp-screen .weed-header .pvp-rewards-button{position:static;justify-self:end;white-space:nowrap;padding:8px 14px;border:1px solid #e9bbd1;border-radius:13px;background:#fff5fa;color:#a84e81;font:inherit;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 2px 5px #a85c7b19}
+.pvp-screen .pvp-rewards-modal[hidden]{display:none!important}
+.pvp-screen .pvp-rewards-modal{position:fixed;inset:0;z-index:10000;display:flex;justify-content:center;align-items:center;padding:18px;background:#332435aa;backdrop-filter:blur(4px);box-sizing:border-box;font-family:inherit}
+.pvp-screen .pvp-rewards-panel{width:min(440px,100%);max-height:min(90vh,700px);overflow-y:auto;background:#fff9fc;border:2px solid #ecc9da;border-radius:22px;padding:20px;box-sizing:border-box;box-shadow:0 16px 50px #44283e55;color:#754a66}
+.pvp-screen .pvp-rewards-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px}
+.pvp-screen .pvp-rewards-heading small{font-size:11px;letter-spacing:.07em;color:#ce7fa5;font-weight:900}
+.pvp-screen .pvp-rewards-heading h3{font-size:21px;margin:5px 0;color:#824b6e;font-weight:900}
+.pvp-screen .pvp-rewards-heading p{font-size:12px;margin:0;color:#a17e92}
+.pvp-screen .pvp-rewards-heading button{flex-shrink:0;width:34px;height:34px;border:1px solid #ebcbdc;border-radius:11px;background:white;color:#9e6d88;font-size:22px;cursor:pointer}
+.pvp-screen .pvp-reward-rank{display:flex;gap:15px;align-items:center;border:1px solid #f0d8e4;border-radius:15px;background:#fff;padding:15px;margin:10px 0}
+.pvp-screen .pvp-reward-rank.first{background:#fff8e9;border-color:#efd69a}
+.pvp-screen .pvp-reward-rank.second{background:#f8f7fd;border-color:#ded9ed}
+.pvp-screen .pvp-reward-rank.third{background:#fff5f0;border-color:#ecd5c8}
+.pvp-screen .pvp-reward-place{min-width:52px;text-align:center;font-size:21px;font-weight:1000;color:#b76b91}
+.pvp-screen .pvp-reward-rank.first .pvp-reward-place{color:#b68a35}
+.pvp-screen .pvp-reward-rank b{font-size:15px;font-weight:900}
+.pvp-screen .pvp-reward-rank p{font-size:13px;line-height:1.8;margin:5px 0 0;color:#775e6f}
+.pvp-screen .pvp-rewards-done{display:block;width:100%;margin-top:16px}
+@media(max-width:520px){.pvp-screen .weed-header{grid-template-columns:auto 1fr auto;gap:5px}.pvp-screen .weed-header .pvp-rewards-button{padding:7px 10px;font-size:12px}.pvp-screen .pvp-rewards-panel{padding:16px}}
+
+/* Parent menu notification: any visible child notification also marks its parent.
+   Existing parent dots take precedence to avoid two red dots on one button. */
+#ui .gacha-nav :is(.activity-menu,.myroom-menu,.market-menu,.community-menu):has(> :is(.activity-options,.myroom-options,.market-options,.community-options) .nav-button > i:not([hidden])) > :is(.nav-activity,.nav-myroom,.nav-market,.nav-community):not(:has(> i:not([hidden])))::after {
+  content:"" !important;
+  position:absolute !important;
+  top:3px !important;
+  right:3px !important;
+  left:auto !important;
+  bottom:auto !important;
+  display:block !important;
+  width:9px !important;
+  height:9px !important;
+  border-radius:50% !important;
+  border:1.5px solid #fff !important;
+  background:#ee384b !important;
+  box-shadow:0 0 0 1px rgba(175,25,45,.14) !important;
+  z-index:16 !important;
+  pointer-events:none !important;
+}
+
+/* PvP 주간 보상: 등수별 보상 이미지와 텍스트 정렬 */
+.pvp-reward-items{display:flex;flex-direction:column;gap:8px;min-width:0}
+.pvp-reward-items>span{display:flex;align-items:center;gap:9px;min-height:24px;font-size:inherit;line-height:1.4}
+.pvp-reward-items img{width:24px;height:24px;object-fit:contain;flex:0 0 24px}
+
+/* PvP in-game confirmation dialogs */
+.pvp-action-dialog .pvp-action-message{margin:20px 0 24px;text-align:center;font:inherit;font-weight:700;color:#73526a;line-height:1.6}
+.pvp-action-dialog .pets-confirm-actions{display:flex;justify-content:center;gap:10px}
+.pvp-action-dialog .pets-confirm-actions button{min-width:100px}
+
+/* PvP 도전 상대: 우측 상단 인게임 새로고침 버튼 */
+.pvp-opponents-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:nowrap;margin-bottom:10px;min-width:0}
+.pvp-opponents-heading h3{margin:0;min-width:0;flex:1;font:inherit;font-weight:800;color:#805879;line-height:1.35}
+.pvp-opponents-heading .pvp-refresh-button{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:0 0 auto;white-space:nowrap;border:1px solid #c96699;border-bottom:3px solid #ad4d82;border-radius:13px;background:linear-gradient(180deg,#f5a4c7,#d875a5);color:#fff;padding:7px 10px;font:inherit;font-size:12px;font-weight:800;line-height:1.1;box-shadow:0 2px 5px #a74d7b24;cursor:pointer;max-width:56%}
+.pvp-opponents-heading .pvp-refresh-button .pvp-refresh-symbol{font-size:18px;font-weight:800;line-height:0.8}
+.pvp-opponents-heading .pvp-refresh-button small{font:inherit;font-size:10px;font-weight:700;opacity:.93;border-left:1px solid #ffffff80;padding-left:6px}
+.pvp-opponents-heading .pvp-refresh-button:active{transform:translateY(1px);border-bottom-width:2px}
+.pvp-opponents-heading .pvp-refresh-button:focus-visible{outline:2px solid #a3497c;outline-offset:3px}
+@media(max-width:360px){.pvp-opponents-heading .pvp-refresh-button{padding:7px 8px;gap:4px;font-size:11px}.pvp-opponents-heading .pvp-refresh-button small{font-size:9px;padding-left:4px}}
+
+/* Temporary maintenance: house and snack draw */
+.nav-button[data-action="house"]:disabled,
+.pull-mode-button[data-mode="deco"]:disabled,
+.auth-tab[data-tab="house"]:disabled {
+  opacity: .55 !important; filter: grayscale(1); cursor: not-allowed !important;
+}
+.nav-button[data-action="house"] small, .pull-mode-button[data-mode="deco"] small { font-size: .7em; white-space: nowrap; }
+
+#ui .lottery-board-nav{display:flex;align-items:center;justify-content:center;gap:12px;margin:2px auto;width:100%;max-width:240px}
+#ui .lottery-board-nav button{width:34px;height:30px;border:1px solid #b98d77;border-radius:8px;background:#fff4dc;color:#69483b;font-size:24px;line-height:1;cursor:pointer}
+#ui .lottery-board-nav button:disabled{opacity:.35;cursor:default}
+#ui .lottery-board-label{min-width:75px;text-align:center;font-size:14px}
+#ui .lottery-playing .lottery-board-nav{display:none}
+
+/* Survivor hunt */
+#ui .gacha-screen > .expedition-entry > .hunt-entry-label {pointer-events:auto!important;min-width:70px;margin-top:3px;cursor:pointer!important;}
+#ui .hunt-screen {background:#f8f3e9;overflow:hidden;display:flex;flex-direction:column;padding:0;}
+#ui .hunt-screen .hunt-header {position:relative!important;inset:auto!important;flex:0 0 auto;padding:calc(8px + var(--safe-t, 0px)) 12px 8px;min-height:44px;}
+#ui .hunt-screen .hunt-header .weed-back {position:static!important;transform:none!important;}
+#ui .hunt-frame {display:block;width:100%;flex:1;min-height:0;border:0;background:#f8f3e9;}
