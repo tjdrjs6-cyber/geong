@@ -7650,3 +7650,16 @@ body > .market-global-shortage-notice.is-visible {
 #ui .lottery-board-nav button:disabled{opacity:.35;cursor:default}
 #ui .lottery-board-label{min-width:75px;text-align:center;font-size:14px}
 #ui .lottery-playing .lottery-board-nav{display:none}
+
+/* Survivor hunt */
+#ui .gacha-screen > .expedition-entry > .hunt-entry-label {pointer-events:auto!important;min-width:70px;margin-top:3px;cursor:pointer!important;}
+#ui .hunt-screen {background:#f8f3e9;overflow:hidden;display:flex;flex-direction:column;padding:0;}
+#ui .hunt-screen .hunt-header {position:relative!important;inset:auto!important;flex:0 0 auto;padding:calc(8px + var(--safe-t, 0px)) 12px 8px;min-height:44px;}
+#ui .hunt-screen .hunt-header .weed-back {position:static!important;transform:none!important;}
+#ui .hunt-frame {display:block;width:100%;flex:1;min-height:0;border:0;background:#f8f3e9;}
+
+/* Hunt entry: independent sibling, directly below expedition banner and label. */
+#ui .gacha-screen.is-active > .expedition-entry {position:absolute!important;left:50%!important;top:68px!important;transform:translateX(-50%)!important;overflow:visible!important;}
+#ui .gacha-screen > .hunt-entry-label {display:none!important;}
+#ui .gacha-screen.is-active > button.hunt-entry-label {display:flex!important;position:absolute!important;top:181px!important;left:50%!important;transform:translateX(-50%)!important;z-index:80!important;pointer-events:auto!important;visibility:visible!important;opacity:1!important;align-items:center;justify-content:center;width:88px;height:30px;box-sizing:border-box;border:1px solid #eac6d3;border-radius:15px;background:#fff9f1;color:#69435a;font:900 13px inherit;font-family:inherit;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 2px 5px #0002;}
+#ui .hunt-screen.is-active {z-index:85!important;pointer-events:auto!important;visibility:visible!important;opacity:1!important;}
